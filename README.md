@@ -9,8 +9,8 @@
 |---|---|
 | 👤 Validator | Ben Wolfaardt |
 | 💼 Role | Blockchain Lead @ [Aeredium](https://aeredium.io) - protocol focus |
-| ⛓️ Prev blocks | [Kima](https://www.kima.network/) (Engineering Lead), [Bitpanda](https://www.bitpanda.com/en) (Blockchain Engineer) |
-| 🧱 Stack | `Go` · `Python` · `Solidity` · `EVMs` · `Bitcoin` · `Solana` · `TEEs` · `quantum-resistance` |
+| ⛓️ Prev blocks | Engineering Lead @ [Kima](https://www.kima.network/); Blockchain Engineer @ [Bitpanda](https://www.bitpanda.com/en); Blockchain Developer @ [Commercio](https://commercio.network/index.html) |
+| 🧱 Stack | `Go` · `Python` · `EVMs` · `Bitcoin` · `Solana` · `Solidity` · `TEEs` · `quantum-resistance` |
 | ☁️ Infra | `AWS` · `GCP` · `Azure` · `Terraform` · `Helm` · `Pulumi` · `Proxmox` · `Cloudflare` |
 | 🌍 Origin → Home | 🇿🇦 → 🇮🇹 |
 | 🪙 In crypto since | ETH mining 2017 ⛏️ |

@@ -1,0 +1,43 @@
+# Scoped to generator/: the profile README, Notes.md and the generated assets are not reformatted.
+files: ^generator/
+exclude: ^generator/(uv\.lock|tests/adapters/fixtures/)
+
+repos:
+  # Local hooks run in the project venv, so mypy resolves the project's dependencies and lint-imports
+  # reads the contracts in pyproject.toml.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: bash -c 'cd generator && uv run ruff check --fix .'
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: ruff-format
+        name: ruff format
+        entry: bash -c 'cd generator && uv run ruff format .'
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: mypy
+        name: mypy
+        entry: uv run --project generator mypy generator/profile_gen
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: lint-imports
+        name: lint-imports
+        entry: bash -c 'cd generator && uv run lint-imports'
+        language: system
+        pass_filenames: false
+        always_run: true
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: end-of-file-fixer
+      - id: trailing-whitespace

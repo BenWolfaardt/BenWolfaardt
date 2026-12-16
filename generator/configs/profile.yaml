@@ -1,0 +1,31 @@
+# The words on the profile. Edit here, then run the generator; no code changes needed.
+login: BenWolfaardt
+# Account creation. The contribution history is read from here, and the chain starts at the first active day.
+since: 2018-01-12
+
+identity:
+  validator: Ben Wolfaardt
+  role: Blockchain Lead @ Aeredium
+  focus: protocol
+  origin: ZA
+  home: IT
+  in_crypto_since: 2017
+
+stack:
+  rows:
+    - { key: stack, value: "Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance" }
+    - { key: infra, value: "AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare" }
+  languages: [Go, Python, Rust, TypeScript, Solidity]
+
+career:
+  - { company: Commercio, role: Blockchain Developer, years: "2021-22" }
+  - { company: Bitpanda, role: Blockchain Engineer, years: "2022-23" }
+  - { company: Kima, role: Engineering Lead, years: "2024-26" }
+  - { company: Aeredium, role: Blockchain Lead, years: "2026-now" }
+
+next_block:
+  headline: agents x blockchain
+  mempool: speaking at & attending blockchain conferences
+  links:
+    - { label: benwolfaardt.com, url: "https://benwolfaardt.com" }
+    - { label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com" }

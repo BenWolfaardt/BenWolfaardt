@@ -1,0 +1,11 @@
+{% extends "base.svg.j2" %}
+{% block css %}{{ css|safe }}{% endblock %}
+{% block body %}
+{% for b in blocks %}
+{% if not b.last %}<line class="conn conn{{ b.i }}" x1="{{ b.conn_x1 }}" y1="{{ block_y + block_h / 2 }}" x2="{{ b.conn_x2 }}" y2="{{ block_y + block_h / 2 }}" stroke="{{ t.primary }}" stroke-opacity=".25"/>{% endif %}
+<rect class="blk blk{{ b.i }}" x="{{ b.x + 0.5 }}" y="{{ block_y + 0.5 }}" width="{{ b.w - 1 }}" height="{{ block_h - 1 }}" fill="{{ t.primary }}" fill-opacity=".1" stroke="{{ t.primary }}" stroke-opacity=".5"/>
+<text x="{{ b.x + 12 }}" y="{{ block_y + 22 }}" font-size="14" font-weight="700" fill="{{ t.text }}">{{ b.company }}</text>
+<text x="{{ b.years_x }}" y="{{ block_y + 22 }}" font-size="11" text-anchor="end" fill="{{ t.primary }}">{{ b.years }}</text>
+<text x="{{ b.x + 12 }}" y="{{ block_y + 40 }}" font-size="11" fill="{{ t.muted }}">{{ b.role }}</text>
+{% endfor %}
+{% endblock %}

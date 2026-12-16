@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{{ height }}" viewBox="0 0 880 {{ height }}" role="img" aria-labelledby="t d">
+<title id="t">{{ title }}</title>
+<desc id="d">{{ desc }}</desc>
+<style>
+text{font-family:{{ t.font|safe }};white-space:pre}
+{% block css %}{% endblock %}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="880" height="{{ height }}" fill="{% block bg %}{{ t.background }}{% endblock %}"/>
+{% block body %}{% endblock %}
+<rect x=".5" y=".5" width="879" height="{{ height - 1 }}" fill="none" stroke="{{ t.border }}"/>
+</svg>

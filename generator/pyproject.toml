@@ -1,0 +1,120 @@
+[project]
+name = "profile_gen"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "jinja2>=3.1.6",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.16",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+    "ruff>=0.6",
+    "types-pyyaml>=6.0.12.20261216",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["profile_gen"]
+
+[tool.importlinter]
+root_package = "profile_gen"
+
+[[tool.importlinter.contracts]]
+name = "core depends on nothing outside core"
+type = "forbidden"
+source_modules = ["profile_gen.core"]
+forbidden_modules = [
+    "profile_gen.adapters",
+    "profile_gen.controllers",
+    "profile_gen.services",
+]
+
+[[tool.importlinter.contracts]]
+name = "services depend on core, not on adapters or controllers"
+type = "forbidden"
+source_modules = ["profile_gen.services"]
+forbidden_modules = [
+    "profile_gen.adapters",
+    "profile_gen.controllers",
+]
+
+[[tool.importlinter.contracts]]
+name = "adapters depend on core, not on services or controllers"
+type = "forbidden"
+source_modules = ["profile_gen.adapters"]
+forbidden_modules = [
+    "profile_gen.controllers",
+    "profile_gen.services",
+]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_errors = false
+pretty = true
+strict_optional = true
+warn_no_return = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unreachable = true
+warn_unused_configs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = [
+    "ANN",   # flake8-annotations
+    "ASYNC", # flake8-async
+    "B",     # flake8-bugbear
+    "C4",    # flake8-comprehensions
+    "DTZ",   # flake8-datetimez
+    "E",     # pycodestyle errors
+    "EM",    # flake8-errmsg
+    "F",     # pyflakes
+    "G",     # flake8-logging-format
+    "I",     # isort
+    "LOG",   # flake8-logging
+    "PIE",   # flake8-pie
+    "PT",    # flake8-pytest-style
+    "PTH",   # flake8-use-pathlib
+    "RUF",   # ruff-specific
+    "SIM",   # flake8-simplify
+    "TID",   # flake8-tidy-imports
+    "TRY",   # tryceratops
+    "UP",    # pyupgrade
+    "W",     # pycodestyle warnings
+]
+ignore = [
+    "E501",  # line length owned by the formatter
+]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+lines-between-types = 1
+
+[tool.ruff.format]
+quote-style = "double"

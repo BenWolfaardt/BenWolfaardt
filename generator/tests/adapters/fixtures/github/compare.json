@@ -1,0 +1,20 @@
+{
+  "status": "ahead",
+  "total_commits": 2,
+  "commits": [
+    {
+      "sha": "ef1be4becb72317535e20b59ae909b08db980ea2",
+      "commit": {
+        "author": { "date": "2026-01-09T08:38:50Z" },
+        "message": "Add: find-duplicate-integer - submission-0\n\nBody that must not leak into the label."
+      }
+    },
+    {
+      "sha": "0a1b2c3d4e5f60718293a4b5c6d7e8f901234567",
+      "commit": {
+        "author": { "date": "2026-01-08T23:30:00-02:00" },
+        "message": "A subject that is far longer than the forty-eight characters a label may use"
+      }
+    }
+  ]
+}

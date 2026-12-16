@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="76" viewBox="0 0 880 76" role="img" aria-labelledby="t d">
+<title id="t">Where I have been</title>
+<desc id="d">Previous blocks: Commercio, Blockchain Developer, 2021-22; Bitpanda, Blockchain Engineer, 2022-23; Kima, Engineering Lead, 2024-26; Aeredium, Blockchain Lead, 2026-now.</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.blk{animation:chain-pulse 2.4s linear infinite}
+.conn{animation:chain-conn 2.4s linear infinite}
+@keyframes chain-pulse{0%,22%,100%{stroke-opacity:.5;fill-opacity:.1}8%{stroke-opacity:1;fill-opacity:.32}}
+@keyframes chain-conn{0%,30%,100%{opacity:.25}10%{opacity:.9}}
+.blk0{animation-delay:0.0s}
+.blk1{animation-delay:0.6s}
+.blk2{animation-delay:1.2s}
+.blk3{animation-delay:1.8s}
+.conn0{animation-delay:0.3s}
+.conn1{animation-delay:0.9s}
+.conn2{animation-delay:1.5s}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="880" height="76" fill="#030c17"/>
+<line class="conn conn0" x1="210.0" y1="38.0" x2="234.0" y2="38.0" stroke="#00a6f4" stroke-opacity=".25"/><rect class="blk blk0" x="16.5" y="12.5" width="193.0" height="51" fill="#00a6f4" fill-opacity=".1" stroke="#00a6f4" stroke-opacity=".5"/>
+<text x="28.0" y="34" font-size="14" font-weight="700" fill="#fafafa">Commercio</text>
+<text x="198.0" y="34" font-size="11" text-anchor="end" fill="#00a6f4">2021-22</text>
+<text x="28.0" y="52" font-size="11" fill="#8291a1">Blockchain Developer</text>
+<line class="conn conn1" x1="428.0" y1="38.0" x2="452.0" y2="38.0" stroke="#00a6f4" stroke-opacity=".25"/><rect class="blk blk1" x="234.5" y="12.5" width="193.0" height="51" fill="#00a6f4" fill-opacity=".1" stroke="#00a6f4" stroke-opacity=".5"/>
+<text x="246.0" y="34" font-size="14" font-weight="700" fill="#fafafa">Bitpanda</text>
+<text x="416.0" y="34" font-size="11" text-anchor="end" fill="#00a6f4">2022-23</text>
+<text x="246.0" y="52" font-size="11" fill="#8291a1">Blockchain Engineer</text>
+<line class="conn conn2" x1="646.0" y1="38.0" x2="670.0" y2="38.0" stroke="#00a6f4" stroke-opacity=".25"/><rect class="blk blk2" x="452.5" y="12.5" width="193.0" height="51" fill="#00a6f4" fill-opacity=".1" stroke="#00a6f4" stroke-opacity=".5"/>
+<text x="464.0" y="34" font-size="14" font-weight="700" fill="#fafafa">Kima</text>
+<text x="634.0" y="34" font-size="11" text-anchor="end" fill="#00a6f4">2024-26</text>
+<text x="464.0" y="52" font-size="11" fill="#8291a1">Engineering Lead</text>
+<rect class="blk blk3" x="670.5" y="12.5" width="193.0" height="51" fill="#00a6f4" fill-opacity=".1" stroke="#00a6f4" stroke-opacity=".5"/>
+<text x="682.0" y="34" font-size="14" font-weight="700" fill="#fafafa">Aeredium</text>
+<text x="852.0" y="34" font-size="11" text-anchor="end" fill="#00a6f4">2026-now</text>
+<text x="682.0" y="52" font-size="11" fill="#8291a1">Blockchain Lead</text>
+<rect x=".5" y=".5" width="879" height="75" fill="none" stroke="#1e2f41"/>
+</svg>

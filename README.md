@@ -1,20 +1,13 @@
-[![website](https://img.shields.io/badge/benwolfaardt.com-black?style=flat&logo=safari&logoColor=white)](https://benwolfaardt.com)
-[![email](https://img.shields.io/badge/dm@benwolfaardt.com-white?style=flat&logo=gmail)](mailto:dm@benwolfaardt.com)
+<a href="https://benwolfaardt.com"><img src="assets/header.svg" alt="Ben Wolfaardt, Blockchain Lead at Aeredium, protocol focus. From South Africa, now in Italy. In crypto since 2017." width="100%"></a>
 
-### Hi, I'm Ben <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="30px">
+<img src="assets/chain.svg" alt="Block explorer of my recent GitHub activity. Each block is one day and each transaction is one contribution. Seven sealed blocks and the current head, a year of daily activity, and my current and longest contribution streak." width="100%">
 
-> 🟢 **Block validated** — `benwolfaardt`
+<img src="assets/stack.svg" alt="Stack: Go, Python, EVMs, Bitcoin, Solana, Solidity, TEEs, quantum-resistance. Infra: AWS, GCP, Azure, Terraform, Helm, Pulumi, Proxmox, Cloudflare. Languages: Go, Python, Rust, TypeScript, Solidity." width="100%">
 
-| Field | Value |
-|---|---|
-| 👤 Validator | Ben Wolfaardt |
-| 💼 Role | Blockchain Lead @ [Aeredium](https://aeredium.io) - protocol focus |
-| ⛓️ Prev blocks | Engineering Lead @ [Kima](https://www.kima.network/); Blockchain Engineer @ [Bitpanda](https://www.bitpanda.com/en); Blockchain Developer @ [Commercio](https://commercio.network/index.html) |
-| 🧱 Stack | `Go` · `Python` · `EVMs` · `Bitcoin` · `Solana` · `Solidity` · `TEEs` · `quantum-resistance` |
-| ☁️ Infra | `AWS` · `GCP` · `Azure` · `Terraform` · `Helm` · `Pulumi` · `Proxmox` · `Cloudflare` |
-| 🌍 Origin → Home | 🇿🇦 → 🇮🇹 |
-| 🪙 In crypto since | ETH mining 2017 ⛏️ |
-| 🎤 Mempool | speaking at & attending blockchain conferences |
-| 🔮 Next block | agents x blockchain |
+<img src="assets/career.svg" alt="Career as a chain of blocks: Blockchain Developer at Commercio, Blockchain Engineer at Bitpanda, Engineering Lead at Kima, Blockchain Lead at Aeredium." width="100%">
 
-💬 Ask me whatever you're curious about.
+<img src="assets/next.svg" alt="Next block: agents x blockchain. Mempool: speaking at and attending blockchain conferences." width="100%">
+
+[benwolfaardt.com](https://benwolfaardt.com) · [dm@benwolfaardt.com](mailto:dm@benwolfaardt.com) · [Aeredium](https://aeredium.io) · [Kima](https://www.kima.network/) · [Bitpanda](https://www.bitpanda.com/en) · [Commercio](https://commercio.network/index.html)
+
+Ask me whatever you're curious about.

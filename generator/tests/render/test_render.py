@@ -4,6 +4,7 @@ import dataclasses
 import re
 import xml.etree.ElementTree as ET
 
+from html import escape
 from pathlib import Path
 
 import pytest
@@ -124,19 +125,52 @@ class TestChain:
         assert svg.count('class="a real"') == 1
         assert f">{view.blocks[-1].short_hash}<" in svg
 
-    def test_resting_state_is_the_sealed_chain_with_a_filled_head(self, svgs: dict[str, str]) -> None:
-        css = svgs["chain.svg"]
+    def test_resting_state_is_the_sealed_chain_with_a_filled_blue_head(self, svgs: dict[str, str]) -> None:
+        svg = svgs["chain.svg"]
+        theme = Theme()
 
         for hidden in (
             ".pending{opacity:0",
             ".pend{opacity:0",
-            ".flash{opacity:0",
             ".pre{opacity:0",
             ".tick{opacity:0",
+            ".hlold{opacity:0",
+            ".barnew{opacity:0",
         ):
-            assert hidden in css
-        assert ".sealed{opacity:0" not in css
-        assert ".real{opacity:0" not in css
+            assert hidden in svg
+        assert ".real{opacity:0" not in svg
+        assert re.search(rf'class="a real"[^>]*fill="{theme.primary}"', svg)
+        assert all(f'fill="{theme.accent}"' not in m for m in re.findall(r'<rect class="cell a[^>]*>', svg))
+
+    def test_the_head_has_no_border_and_no_flash(self, svgs: dict[str, str]) -> None:
+        svg = svgs["chain.svg"]
+
+        assert "sealed" not in svg
+        assert "flash" not in svg
+        assert 'stroke="#ed6aff"' not in svg
+
+    def test_the_head_is_pink_while_building_and_finalising_then_turns_blue_on_the_shift(
+        self, svgs: dict[str, str]
+    ) -> None:
+        svg = svgs["chain.svg"]
+        theme = Theme()
+
+        for keyframe in re.findall(r"@keyframes cell\d+\{[^@]*", svg):
+            assert keyframe.count(f"fill:{theme.accent}") == 3
+            assert keyframe.count(f"fill:{theme.cell}") == 1
+        assert f"opacity:1;transform:scale(1);fill:{theme.cell}}}" in svg
+        assert re.search(rf'class="a tick tick0"[^>]*fill="{theme.accent}"', svg)
+        assert f"opacity:1;fill:{theme.accent}" in svg
+        assert f"opacity:1;fill:{theme.primary}" in svg
+
+    def test_the_head_label_names_the_previous_head_until_the_shift(
+        self, view: ChainView, svgs: dict[str, str]
+    ) -> None:
+        svg = svgs["chain.svg"]
+        previous, head = view.blocks[-2], view.blocks[-1]
+
+        assert re.search(rf'class="a hlold"[^>]*>head #{previous.height} {previous.short_hash}<', svg)
+        assert re.search(rf'class="a hlnew"[^>]*>head #{head.height} {head.short_hash}<', svg)
 
     def test_the_loop_fades_out_and_back_in_instead_of_jumping(self, svgs: dict[str, str]) -> None:
         assert (
@@ -155,10 +189,19 @@ class TestChain:
         assert "· longest" in svg
 
     def test_the_year_strip_has_53_bars_and_one_is_current(self, svgs: dict[str, str]) -> None:
-        bars = re.findall(r'<rect class="bar"[^>]*fill-opacity="([^"]+)"', svgs["chain.svg"])
+        bars = re.findall(r'<rect class="(?:a barnow )?bar"[^>]*fill-opacity="([^"]+)"', svgs["chain.svg"])
 
         assert len(bars) == 53
         assert bars.count("1") == 1
+
+    def test_the_year_strip_shifts_by_one_bar_with_a_new_pink_bar_entering(
+        self, svgs: dict[str, str]
+    ) -> None:
+        svg = svgs["chain.svg"]
+
+        assert re.search(r"@keyframes stripslide\{[^@]*translateX\(-[\d.]+px\)", svg)
+        assert svg.count('class="a barnew"') == 1
+        assert svg.count('class="a barnow bar"') == 1
 
     def test_a_public_commit_label_is_escaped_and_shown(self, svgs: dict[str, str]) -> None:
         assert "last public tx  ef1be4b gasometer: Add chart &amp; legend" in svgs["chain.svg"]
@@ -217,16 +260,12 @@ class TestCareer:
         assert svg.count('stroke-dasharray="4 3"') == 1
         assert svg.index(">Aeredium<") < svg.index(f">{content.career_next.title}<")
 
-    def test_the_current_role_is_pink_and_the_others_blue(self, svgs: dict[str, str]) -> None:
+    def test_every_node_and_the_pending_one_is_blue(self, svgs: dict[str, str]) -> None:
         theme = Theme()
-        nodes = re.findall(r'<rect class="blk blk(\d)"[^>]*fill="([^"]+)"', svgs["career.svg"])
+        svg = svgs["career.svg"]
 
-        assert [(i, c) for i, c in nodes] == [
-            ("0", theme.primary),
-            ("1", theme.primary),
-            ("2", theme.primary),
-            ("3", theme.accent),
-        ]
+        assert theme.accent not in svg
+        assert len(re.findall(rf'<rect class="blk blk\d"[^>]*fill="{theme.primary}"', svg)) == 4
 
     def test_an_unknown_icon_fails_loudly(self, view: ChainView, content: ProfileContent) -> None:
         bad = dataclasses.replace(content, career=(dataclasses.replace(content.career[0], icon="nope"),))
@@ -239,11 +278,15 @@ class TestCareer:
 
 
 class TestNext:
-    def test_the_card_carries_the_headline_and_mempool(self, svgs: dict[str, str]) -> None:
+    def test_the_card_is_only_the_ask_and_an_arrow_toward_the_tiles(
+        self, svgs: dict[str, str], content: ProfileContent
+    ) -> None:
         svg = svgs["next.svg"]
 
-        assert ">agents x blockchain<" in svg
-        assert "mempool: speaking at &amp; attending blockchain conferences" in svg
+        assert f">{escape(content.next_block.ask).replace('&#x27;', '&#39;')}<" in svg
+        assert "→" in svg
+        assert "mempool" not in svg
+        assert "NEXT BLOCK" not in svg
 
     def test_each_link_is_its_own_tile_with_its_label_and_tone(self, svgs: dict[str, str]) -> None:
         theme = Theme()
@@ -263,6 +306,7 @@ class TestHeader:
 
         assert ">Ben Wolfaardt<" in svg
         assert ">BLOCK VALIDATED<" in svg
+        assert svg.count(f'fill="{Theme().accent}"') == 2
         assert "benwolfaardt" not in svg
         assert svg.count('class="live"') == 1
         assert "@keyframes live{" in svg

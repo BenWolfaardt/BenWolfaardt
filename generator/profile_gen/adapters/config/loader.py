@@ -67,8 +67,7 @@ class _Link(_Strict):
 
 
 class _NextBlock(_Strict):
-    headline: StrictStr
-    mempool: StrictStr
+    ask: StrictStr
     links: tuple[_Link, ...]
 
 
@@ -117,8 +116,7 @@ def _to_core(schema: _Content) -> ProfileContent:
         ),
         career_next=CareerNext(title=schema.career_next.title, icon=schema.career_next.icon),
         next_block=NextBlock(
-            headline=schema.next_block.headline,
-            mempool=schema.next_block.mempool,
+            ask=schema.next_block.ask,
             links=tuple(
                 Link(name=x.name, label=x.label, url=x.url, icon=x.icon, tone=x.tone)
                 for x in schema.next_block.links

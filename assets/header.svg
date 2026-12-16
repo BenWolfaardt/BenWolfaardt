@@ -14,8 +14,8 @@ text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono
 <circle class="live" cx="29" cy="20" r="4" fill="#3fb950"/>
 <text class="s" x="42" y="24" font-size="11" letter-spacing="2" fill="#6cb4ee">BLOCK VALIDATED</text>
 <text class="s" x="24" y="52" font-size="26" font-weight="700" fill="#e8eef5">Ben Wolfaardt</text>
-<text class="s" x="24" y="70" font-size="12.5" fill="#74869a">Blockchain Lead @ Aeredium · protocol focus</text>
+<text class="s" x="24" y="70" font-size="12.5" fill="#ed6aff">Blockchain Lead @ Aeredium · protocol focus</text>
 <text class="s" x="856" y="24" font-size="12.5" font-weight="600" text-anchor="end" fill="#e8eef5">ZA → IT</text>
-<text class="s" x="856" y="44" font-size="12" text-anchor="end" fill="#74869a">in crypto since 2017</text>
+<text class="s" x="856" y="44" font-size="12" text-anchor="end" fill="#ed6aff">in crypto since 2017</text>
 </g>
 </svg>

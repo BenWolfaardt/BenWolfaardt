@@ -58,8 +58,7 @@ class Link:
 
 @dataclass(frozen=True, slots=True)
 class NextBlock:
-    headline: str
-    mempool: str
+    ask: str
     links: tuple[Link, ...]
 
 

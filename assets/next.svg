@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="64" viewBox="0 0 432 64" role="img" aria-labelledby="t d">
-<title id="t">Where I am headed</title>
-<desc id="d">Next block: agents x blockchain. Mempool: speaking at &amp; attending blockchain conferences.</desc>
+<title id="t">Ask me</title>
+<desc id="d">Ask me whatever you&#39;re curious about.</desc>
 <style>
 text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
 .s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
-.cursor{animation:blink 1s steps(1) infinite}@keyframes blink{0%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
 <defs><clipPath id="panel"><rect x="0" width="432" height="64" rx="14"/></clipPath></defs>
 <g clip-path="url(#panel)">
 <rect x="0" width="432" height="64" fill="#09131f"/>
-<text class="s" x="24" y="20" font-size="10.5" letter-spacing="2" fill="#74869a">NEXT BLOCK</text>
-<text x="24" y="44" font-size="20" font-weight="700" fill="#6cb4ee">agents x blockchain</text>
-<rect class="cursor" x="258" y="29" width="10" height="18" rx="2" fill="#ed6aff"/>
-<text class="s" x="24" y="59" font-size="11.5" fill="#74869a">mempool: speaking at &amp; attending blockchain conferences</text>
+<text class="s" x="24" y="38.0" font-size="18" font-weight="600" fill="#e8eef5">Ask me whatever you&#39;re curious about.</text>
+<text class="nudge" x="408" y="39.0" font-size="20" font-weight="700" text-anchor="end" fill="#ed6aff">→</text>
 </g>
 </svg>

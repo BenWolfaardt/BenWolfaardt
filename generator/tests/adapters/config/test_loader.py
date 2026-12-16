@@ -29,8 +29,7 @@ career:
   - { company: Kima, role: Engineering Lead, years: "2024-26", icon: network }
 career_next: { title: Staff, icon: trend-up }
 next_block:
-  headline: agents x blockchain
-  mempool: conferences
+  ask: Ask me anything.
   links:
     - { name: site, label: site, url: "https://benwolfaardt.com", icon: arrow-up-right, tone: primary }
 """
@@ -52,6 +51,7 @@ def test_valid_file_becomes_core_dataclasses(tmp_path: Path) -> None:
     assert content.stack.languages == ("Go",)
     assert content.career[0].company == "Kima"
     assert content.career[0].icon == "network"
+    assert content.next_block.ask == "Ask me anything."
     assert content.career_next.title == "Staff"
     assert content.next_block.links[0].url == "https://benwolfaardt.com"
     assert content.next_block.links[0].tone == "primary"

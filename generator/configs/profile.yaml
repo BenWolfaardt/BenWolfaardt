@@ -27,8 +27,7 @@ career:
 career_next: { title: "Staff · Head of", icon: trend-up }
 
 next_block:
-  headline: agents x blockchain
-  mempool: speaking at & attending blockchain conferences
+  ask: Ask me whatever you're curious about.
   links:
     - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com", icon: arrow-up-right, tone: primary }
     - { name: mail, label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com", icon: envelope-simple, tone: accent }

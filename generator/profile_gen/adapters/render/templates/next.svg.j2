@@ -1,8 +1,6 @@
 {% extends "base.svg.j2" %}
 {% block css %}{{ css|safe }}{% endblock %}
 {% block body %}
-<text class="s" x="{{ left }}" y="20" font-size="10.5" letter-spacing="2" fill="{{ t.muted }}">NEXT BLOCK</text>
-<text x="{{ left }}" y="44" font-size="20" font-weight="700" fill="{{ t.primary }}">{{ headline }}</text>
-<rect class="cursor" x="{{ cursor_x }}" y="29" width="10" height="18" rx="2" fill="{{ t.accent }}"/>
-<text class="s" x="{{ left }}" y="59" font-size="11.5" fill="{{ t.muted }}">{{ mempool }}</text>
+<text class="s" x="{{ left }}" y="{{ mid + 6 }}" font-size="18" font-weight="600" fill="{{ t.text }}">{{ ask }}</text>
+<text class="nudge" x="{{ arrow_x }}" y="{{ mid + 7 }}" font-size="20" font-weight="700" text-anchor="end" fill="{{ t.accent }}">→</text>
 {% endblock %}

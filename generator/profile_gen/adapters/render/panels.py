@@ -81,7 +81,18 @@ def chain_panel(view: ChainView, theme: Theme) -> Panel:
     head_ctx = _block_context(head, len(blocks) - 1, busiest)
     head_ctx["ticks"] = [_junk_hash(head, k) for k in range(keyframes.TICK_ROWS)]
     pending_x = CHAIN_PAD + len(blocks) * PITCH
-    css = keyframes.chain_css(head_cells=len(head_ctx["cells"]), pitch=PITCH)
+    strip = _strip(view)
+    previous = blocks[-2] if len(blocks) > 1 else head
+    css = keyframes.chain_css(
+        head_cells=len(head_ctx["cells"]),
+        pitch=PITCH,
+        strip_pitch=strip["pitch"],
+        colors=keyframes.ChainColors(
+            hot=theme.accent,
+            cell=theme.cell,
+            hash_final=theme.border if head.tx_count == 0 else theme.primary,
+        ),
+    )
     footer_parts = [
         (str(view.total_txs), "txs in"),
         (str(view.chain_days), "days · streak"),
@@ -102,9 +113,10 @@ def chain_panel(view: ChainView, theme: Theme) -> Panel:
         "link_y": BLOCK_Y + 34,
         "gap": GAP,
         "head_label": f"head #{head.height} {head.short_hash}",
+        "previous_head_label": f"head #{previous.height} {previous.short_hash}",
         "left": PAD,
         "right": WIDTH - PAD,
-        "strip": _strip(view),
+        "strip": strip,
         "footer_parts": footer_parts,
         "latest": _latest_label(view),
         "footer_y": HEIGHTS["chain"] - 12,
@@ -182,7 +194,17 @@ def _strip(view: ChainView) -> dict[str, Any]:
                 "current": week.is_current,
             }
         )
-    return {"bars": bars, "bottom": bottom}
+    new_bar = {"x": round(PAD + len(weeks) * pitch, 1), "y": bottom - 2, "w": round(pitch - 2, 1), "h": 2}
+    return {
+        "bars": bars,
+        "new_bar": new_bar,
+        "bottom": bottom,
+        "pitch": round(pitch, 2),
+        "clip_x": PAD,
+        "clip_w": round(len(weeks) * pitch),
+        "clip_y": bottom - 26,
+        "clip_h": 28,
+    }
 
 
 def _latest_label(view: ChainView) -> str:
@@ -275,7 +297,6 @@ def career_panel(content: ProfileContent, theme: Theme) -> Panel:
     nodes = []
     for i, role in enumerate(content.career):
         cx = PAD + (i + 0.5) * column
-        current = i == n - 1
         nodes.append(
             {
                 "i": i,
@@ -284,15 +305,7 @@ def career_panel(content: ProfileContent, theme: Theme) -> Panel:
                 "company": role.company,
                 "role": role.role,
                 "years": role.years,
-                "current": current,
-                "icon": _icon(
-                    "career",
-                    role.icon,
-                    cx - 12,
-                    centre_y - 12,
-                    24,
-                    theme.accent if current else theme.primary,
-                ),
+                "icon": _icon("career", role.icon, cx - 12, centre_y - 12, 24, theme.primary),
                 "conn_x1": round(cx + node / 2 + 10, 1),
                 "conn_x2": round(cx + column - node / 2 - 10, 1),
             }
@@ -302,7 +315,7 @@ def career_panel(content: ProfileContent, theme: Theme) -> Panel:
         "cx": round(pending_cx, 1),
         "x": round(pending_cx - node / 2, 1),
         "title": content.career_next.title,
-        "icon": _icon("career", content.career_next.icon, pending_cx - 12, centre_y - 12, 24, theme.accent),
+        "icon": _icon("career", content.career_next.icon, pending_cx - 12, centre_y - 12, 24, theme.primary),
     }
     desc = (
         "Previous roles: "
@@ -323,21 +336,18 @@ def career_panel(content: ProfileContent, theme: Theme) -> Panel:
 
 
 def next_panels(content: ProfileContent, theme: Theme) -> list[Panel]:
-    """The next-block card, then one tile per link. Each tile is its own image so the README can link it."""
+    """The ask card, then one tile per link. Each tile is its own image so the README can link it."""
     nxt = content.next_block
     card_w = WIDTH - LINK_W * len(nxt.links)
-    desc = f"Next block: {nxt.headline}. Mempool: {nxt.mempool}."
     card_context: dict[str, Any] = {
         "t": theme,
-        "headline": nxt.headline,
-        "mempool": _clip(f"mempool: {nxt.mempool}", 64),
-        "cursor_x": round(PAD + len(nxt.headline) * 12 + 6),
-        "css": keyframes.cursor_css(),
+        "ask": nxt.ask,
+        "css": keyframes.nudge_css(),
         "left": PAD,
+        "mid": HEIGHTS["next"] / 2,
+        "arrow_x": card_w - PAD,
     }
-    panels = [
-        Panel("next", "next.svg.j2", HEIGHTS["next"], "Where I am headed", desc, card_context, width=card_w)
-    ]
+    panels = [Panel("next", "next.svg.j2", HEIGHTS["next"], "Ask me", nxt.ask, card_context, width=card_w)]
     for link in nxt.links:
         body = LINK_W - LINK_INSET
         content_w = 16 + 8 + len(link.label) * CHAR_W

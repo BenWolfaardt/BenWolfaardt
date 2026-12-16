@@ -6,6 +6,4 @@
 
 <img src="assets/career.svg" alt="Career as a chain: Blockchain Developer at Commercio, Blockchain Engineer at Bitpanda, Engineering Lead at Kima, Blockchain Lead at Aeredium, heading toward a Staff or Head of role." width="100%">
 
-<img src="assets/next.svg" alt="Next block: agents x blockchain. Mempool: speaking at and attending blockchain conferences." width="49%"><a href="https://benwolfaardt.com"><img src="assets/link-site.svg" alt="My website, benwolfaardt.com" width="25.4%"></a><a href="mailto:dm@benwolfaardt.com"><img src="assets/link-mail.svg" alt="Email me at dm@benwolfaardt.com" width="25.4%"></a>
-
-Ask me whatever you're curious about.
+<img src="assets/next.svg" alt="Ask me whatever you're curious about." width="49%"><a href="https://benwolfaardt.com"><img src="assets/link-site.svg" alt="My website, benwolfaardt.com" width="25.4%"></a><a href="mailto:dm@benwolfaardt.com"><img src="assets/link-mail.svg" alt="Email me at dm@benwolfaardt.com" width="25.4%"></a>

@@ -34,12 +34,26 @@ class CareerBlock:
     company: str
     role: str
     years: str
+    icon: str
+    """A name in the render adapter's icon set."""
+
+
+@dataclass(frozen=True, slots=True)
+class CareerNext:
+    title: str
+    """The role the line is heading toward, drawn as a pending node."""
+    icon: str
 
 
 @dataclass(frozen=True, slots=True)
 class Link:
+    name: str
+    """File stem of the tile: `link-<name>.svg`."""
     label: str
     url: str
+    icon: str
+    tone: str
+    """`primary` or `accent`."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,4 +71,5 @@ class ProfileContent:
     identity: Identity
     stack: Stack
     career: tuple[CareerBlock, ...]
+    career_next: CareerNext
     next_block: NextBlock

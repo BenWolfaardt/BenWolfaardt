@@ -1,10 +1,10 @@
 # profile_gen
 
-Generates the five SVG panels of the GitHub profile README into `../assets/`. A scheduled workflow (`.github/workflows/profile.yml`) runs it daily and commits the assets when they change.
+Generates the seven SVGs of the GitHub profile README (five panels, two of them link tiles) into `../assets/`. A scheduled workflow (`.github/workflows/profile.yml`) runs it daily and commits the assets when they change.
 
 ## What it draws
 
-A block explorer over the GitHub contribution calendar. One block is one day and one transaction is one contribution. Each block's hash is `sha256(f"{ISO day}:{tx_count}:{prev_hash}")`, chained from a genesis previous hash of 64 zeros. The chain starts at the first day with contributions, and the panel shows the last 8 blocks. The head is the last complete UTC day, so a run at any hour has a full day to draw.
+A block explorer over the GitHub contribution calendar. One block is one day and one transaction is one contribution. Each block's hash is `sha256(f"{ISO day}:{tx_count}:{prev_hash}")`, chained from a genesis previous hash of 64 zeros. The chain starts at the first day with contributions, and the panel shows the last 8 blocks. The head is the last complete UTC day, so a run at any hour has a full day to draw. Cells per block scale linearly to the busiest of the 8 visible blocks, which fills 24 cells (`ceil(count / busiest * 24)`), while the label keeps the exact count.
 
 Public commit labels come from the public events feed (one compare call per push to a repo owned by the login). Most work is private, so labels are sparse and the panel degrades to unlabelled cells.
 
@@ -37,3 +37,7 @@ uv run ruff check . && uv run ruff format .
 uv run mypy profile_gen
 uv run lint-imports
 ```
+
+## Link tiles
+
+An `<img>` SVG cannot hold links, so the website and email buttons are their own SVGs (`link-site.svg`, `link-mail.svg`), each wrapped in an `<a>` in the README. The three tiles share one line, so their widths in the README are percentages of the 880px column: the next card is 432px (`49%`) and each tile 224px (`25.4%`). Change a tile width in `panels.py` and the README percentages together.

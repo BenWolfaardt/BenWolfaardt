@@ -1,37 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="120" viewBox="0 0 880 120" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="142" viewBox="0 0 880 142" role="img" aria-labelledby="t d">
 <title id="t">What I build with</title>
-<desc id="d">Stack: stack Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance; infra AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare. 35 public repositories, 4193 contributions and 5 pull requests in the last year. Languages: Go, Python, Rust, TypeScript, Solidity.</desc>
+<desc id="d">Stack: stack Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance; infra AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare. 35 public repositories and 4193 contributions in the last year. Languages: Go, Python, Rust, TypeScript, Solidity.</desc>
 <style>
 text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
-<rect width="880" height="120" fill="#030c17"/>
-<text x="16" y="22" font-size="12" fill="#00c6e2">$ <tspan fill="#8291a1">stack --telemetry</tspan></text>
-<text x="16" y="44" font-size="12" fill="#8291a1">stack</text>
-<line x1="58" y1="41" x2="110" y2="41" stroke="#1e2f41" stroke-dasharray="1 4"/>
-<text x="116" y="44" font-size="12" fill="#fafafa">Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance</text>
-<text x="16" y="62" font-size="12" fill="#8291a1">infra</text>
-<line x1="58" y1="59" x2="110" y2="59" stroke="#1e2f41" stroke-dasharray="1 4"/>
-<text x="116" y="62" font-size="12" fill="#fafafa">AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare</text>
-<text x="16" y="84" font-size="12" fill="#8291a1">repos</text>
-<text x="59" y="84" font-size="12" fill="#00c6e2">35</text>
-<text x="102" y="84" font-size="12" fill="#8291a1">contributions (1y)</text>
-<text x="238" y="84" font-size="12" fill="#00c6e2">4193</text>
-<text x="295" y="84" font-size="12" fill="#8291a1">PRs (1y)</text>
-<text x="360" y="84" font-size="12" fill="#00c6e2">5</text>
-<text x="395" y="84" font-size="12" fill="#8291a1">streak</text>
-<text x="446" y="84" font-size="12" fill="#00c6e2">12</text>
-<text x="488" y="84" font-size="12" fill="#8291a1">longest</text>
-<text x="546" y="84" font-size="12" fill="#00c6e2">22</text>
-<rect x="16.0" y="94" width="163.2" height="5" fill="#00a6f4"/>
-<text x="16.0" y="113" font-size="11" fill="#00a6f4">Go</text>
-<rect x="187.2" y="94" width="163.2" height="5" fill="#00c6e2"/>
-<text x="187.2" y="113" font-size="11" fill="#00c6e2">Python</text>
-<rect x="358.4" y="94" width="163.2" height="5" fill="#9172fe"/>
-<text x="358.4" y="113" font-size="11" fill="#9172fe">Rust</text>
-<rect x="529.6" y="94" width="163.2" height="5" fill="#ed6aff"/>
-<text x="529.6" y="113" font-size="11" fill="#ed6aff">TypeScript</text>
-<rect x="700.8" y="94" width="163.2" height="5" fill="#8291a1"/>
-<text x="700.8" y="113" font-size="11" fill="#8291a1">Solidity</text>
-<rect x=".5" y=".5" width="879" height="119" fill="none" stroke="#1e2f41"/>
+<defs><clipPath id="panel"><rect x="0" width="880" height="142" rx="14"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="0" width="880" height="142" fill="#09131f"/>
+<text x="24" y="28" font-size="12" fill="#ed6aff">$ <tspan fill="#74869a">stack --telemetry</tspan></text>
+<text x="24" y="54" font-size="12" fill="#74869a">stack</text>
+<line x1="66" y1="51" x2="118" y2="51" stroke="#1c3048" stroke-dasharray="1 4"/>
+<text x="126" y="54" font-size="12" fill="#e8eef5">Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance</text>
+<text x="24" y="72" font-size="12" fill="#74869a">infra</text>
+<line x1="66" y1="69" x2="118" y2="69" stroke="#1c3048" stroke-dasharray="1 4"/>
+<text x="126" y="72" font-size="12" fill="#e8eef5">AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare</text>
+<text x="24" y="102" font-size="12" fill="#74869a">repos</text>
+<text x="67" y="102" font-size="12" fill="#5cc8d8">35</text>
+<text x="110" y="102" font-size="12" fill="#74869a">contributions (1y)</text>
+<text x="246" y="102" font-size="12" fill="#5cc8d8">4193</text>
+<text x="303" y="102" font-size="12" fill="#74869a">streak</text>
+<text x="354" y="102" font-size="12" fill="#ed6aff">12</text>
+<text x="396" y="102" font-size="12" fill="#74869a">longest</text>
+<text x="454" y="102" font-size="12" fill="#5cc8d8">22</text>
+<rect x="24.0" y="116" width="156.8" height="5" rx="2.5" fill="#6cb4ee"/>
+<text x="24.0" y="136" font-size="11" fill="#6cb4ee">Go</text>
+<rect x="192.8" y="116" width="156.8" height="5" rx="2.5" fill="#5cc8d8"/>
+<text x="192.8" y="136" font-size="11" fill="#5cc8d8">Python</text>
+<rect x="361.6" y="116" width="156.8" height="5" rx="2.5" fill="#9172fe"/>
+<text x="361.6" y="136" font-size="11" fill="#9172fe">Rust</text>
+<rect x="530.4" y="116" width="156.8" height="5" rx="2.5" fill="#ed6aff"/>
+<text x="530.4" y="136" font-size="11" fill="#ed6aff">TypeScript</text>
+<rect x="699.2" y="116" width="156.8" height="5" rx="2.5" fill="#74869a"/>
+<text x="699.2" y="136" font-size="11" fill="#74869a">Solidity</text>
+</g>
 </svg>

@@ -1,4 +1,4 @@
-"""Renders the five panels to SVG text and writes them where the README expects them."""
+"""Renders the panels to SVG text and writes them where the README expects them."""
 
 from __future__ import annotations
 
@@ -40,14 +40,19 @@ class SvgRenderer:
             panels.chain_panel(view, theme),
             panels.stack_panel(view, content, theme),
             panels.career_panel(content, theme),
-            panels.next_panel(content, theme),
+            *panels.next_panels(content, theme),
         ]
         return {f"{p.name}.svg": self._render(p) for p in built}
 
     def _render(self, panel: Panel) -> str:
         try:
             svg = self._env.get_template(panel.template).render(
-                height=panel.height, title=panel.title, desc=panel.desc, **panel.context
+                height=panel.height,
+                width=panel.width,
+                inset=panel.inset,
+                title=panel.title,
+                desc=panel.desc,
+                **panel.context,
             )
         except TemplateError as exc:
             raise RenderError(panel.name, str(exc)) from exc

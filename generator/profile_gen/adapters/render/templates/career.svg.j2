@@ -1,11 +1,20 @@
 {% extends "base.svg.j2" %}
 {% block css %}{{ css|safe }}{% endblock %}
+{% macro icon(i) %}
+<svg x="{{ i.x }}" y="{{ i.y }}" width="{{ i.size }}" height="{{ i.size }}" viewBox="0 0 256 256"><path d="{{ i.d }}" fill="{{ i.color }}"/></svg>
+{% endmacro %}
 {% block body %}
-{% for b in blocks %}
-{% if not b.last %}<line class="conn conn{{ b.i }}" x1="{{ b.conn_x1 }}" y1="{{ block_y + block_h / 2 }}" x2="{{ b.conn_x2 }}" y2="{{ block_y + block_h / 2 }}" stroke="{{ t.primary }}" stroke-opacity=".25"/>{% endif %}
-<rect class="blk blk{{ b.i }}" x="{{ b.x + 0.5 }}" y="{{ block_y + 0.5 }}" width="{{ b.w - 1 }}" height="{{ block_h - 1 }}" fill="{{ t.primary }}" fill-opacity=".1" stroke="{{ t.primary }}" stroke-opacity=".5"/>
-<text x="{{ b.x + 12 }}" y="{{ block_y + 22 }}" font-size="14" font-weight="700" fill="{{ t.text }}">{{ b.company }}</text>
-<text x="{{ b.years_x }}" y="{{ block_y + 22 }}" font-size="11" text-anchor="end" fill="{{ t.primary }}">{{ b.years }}</text>
-<text x="{{ b.x + 12 }}" y="{{ block_y + 40 }}" font-size="11" fill="{{ t.muted }}">{{ b.role }}</text>
+{% for n in nodes %}
+{% if not loop.last %}<line class="conn conn{{ n.i }}" x1="{{ n.conn_x1 }}" y1="{{ centre_y }}" x2="{{ n.conn_x2 }}" y2="{{ centre_y }}" stroke="{{ t.primary }}" stroke-opacity=".3"/>{% endif %}
+<rect class="blk blk{{ n.i }}" x="{{ n.x }}" y="{{ top }}" width="{{ node }}" height="{{ node }}" rx="14" fill="{{ t.accent if n.current else t.primary }}" fill-opacity=".1" stroke="{{ t.accent if n.current else t.primary }}" stroke-opacity=".45"/>
+{{ icon(n.icon) }}
+<text class="s" x="{{ n.cx }}" y="{{ text_y }}" font-size="13" font-weight="700" text-anchor="middle" fill="{{ t.text }}">{{ n.company }}</text>
+<text class="s" x="{{ n.cx }}" y="{{ text_y + 16 }}" font-size="11.5" text-anchor="middle" fill="{{ t.muted }}">{{ n.role }}</text>
+<text x="{{ n.cx }}" y="{{ text_y + 31 }}" font-size="10.5" text-anchor="middle" fill="{{ t.accent if n.current else t.primary }}">{{ n.years }}</text>
 {% endfor %}
+<line x1="{{ nodes[-1].conn_x1 }}" y1="{{ centre_y }}" x2="{{ nodes[-1].conn_x2 }}" y2="{{ centre_y }}" stroke="{{ t.accent }}" stroke-opacity=".6" stroke-dasharray="3 4"/>
+<rect x="{{ pending.x }}" y="{{ top }}" width="{{ node }}" height="{{ node }}" rx="14" fill="none" stroke="{{ t.accent }}" stroke-opacity=".6" stroke-dasharray="4 3"/>
+{{ icon(pending.icon) }}
+<text class="s" x="{{ pending.cx }}" y="{{ text_y }}" font-size="13" font-weight="700" text-anchor="middle" fill="{{ t.accent }}">{{ pending.title }}</text>
+<text class="s" x="{{ pending.cx }}" y="{{ text_y + 16 }}" font-size="11.5" text-anchor="middle" fill="{{ t.muted }}">pending</text>
 {% endblock %}

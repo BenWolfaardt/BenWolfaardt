@@ -8,16 +8,17 @@ from pathlib import Path
 
 import pytest
 
-from profile_gen.adapters.render.panels import HEIGHTS
+from profile_gen.adapters.render.panels import HEIGHTS, cell_count, chain_panel
 from profile_gen.adapters.render.svg_writer import AssetWriter, SvgRenderer
 from profile_gen.core.exceptions import RenderError
 from profile_gen.core.interactors.check_assets import MAX_SVG_BYTES, find_svg_problems
 from profile_gen.core.models.chain_view import ChainView
 from profile_gen.core.models.profile_content import ProfileContent, Stack, StackRow
+from profile_gen.core.models.theme import Theme
 from tests.factories import make_view
 
 
-PANELS = ["header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg"]
+PANELS = ["header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg", "link-site.svg", "link-mail.svg"]
 
 
 @pytest.fixture
@@ -25,22 +26,37 @@ def svgs(view: ChainView, content: ProfileContent) -> dict[str, str]:
     return SvgRenderer().render_all(view, content)
 
 
-def test_the_five_panels_are_rendered(svgs: dict[str, str]) -> None:
+def test_every_panel_and_link_tile_is_rendered(svgs: dict[str, str]) -> None:
     assert sorted(svgs) == sorted(PANELS)
 
 
-def test_every_panel_is_880_wide_well_formed_clean_and_under_budget(svgs: dict[str, str]) -> None:
+def test_every_panel_is_well_formed_clean_and_under_budget(svgs: dict[str, str]) -> None:
     for name, svg in svgs.items():
-        root = ET.fromstring(svg)
-        assert root.get("width") == "880", name
         assert find_svg_problems(name, svg) == [], name
         assert len(svg.encode()) < MAX_SVG_BYTES, name
 
 
-def test_the_stack_fits_one_screen(svgs: dict[str, str]) -> None:
-    heights = [int(ET.fromstring(svg).get("height") or 0) for svg in svgs.values()]
+def test_full_panels_are_880_wide(svgs: dict[str, str]) -> None:
+    for name in ("header.svg", "chain.svg", "stack.svg", "career.svg"):
+        assert ET.fromstring(svgs[name]).get("width") == "880", name
 
-    assert sum(heights) <= 640
+
+def test_the_next_row_adds_up_to_one_panel_width(svgs: dict[str, str]) -> None:
+    widths = [
+        int(ET.fromstring(svgs[n]).get("width") or 0) for n in ("next.svg", "link-site.svg", "link-mail.svg")
+    ]
+
+    assert sum(widths) == 880
+    assert {
+        int(ET.fromstring(svgs[n]).get("height") or 0) for n in ("next.svg", "link-site.svg", "link-mail.svg")
+    } == {HEIGHTS["next"]}
+
+
+def test_the_page_fits_roughly_one_screen(svgs: dict[str, str]) -> None:
+    stacked = ("header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg")
+    heights = [int(ET.fromstring(svgs[n]).get("height") or 0) for n in stacked]
+
+    assert sum(heights) <= 720
 
 
 def test_rendering_twice_gives_identical_bytes(view: ChainView, content: ProfileContent) -> None:
@@ -69,28 +85,35 @@ class TestChain:
         for block in view.blocks:
             assert f">#{block.height}<" in svg
             assert f">{block.short_hash}<" in svg
-            assert f">{block.tx_count} tx<" in svg
+            assert f">{block.tx_count} <tspan" in svg
 
     def test_the_head_is_named_in_the_title_row(self, view: ChainView, svgs: dict[str, str]) -> None:
         head = view.blocks[-1]
 
         assert f"head #{head.height} {head.short_hash}" in svgs["chain.svg"]
 
-    def test_an_overflowing_block_shows_its_plus_n(self, view: ChainView, svgs: dict[str, str]) -> None:
-        overflow = [b.overflow for b in view.blocks if b.overflow]
+    def test_the_busiest_block_fills_all_24_cells_and_others_scale_to_it(self, view: ChainView) -> None:
+        context = chain_panel(view, Theme()).context
+        drawn = [len(b["cells"]) for b in [*context["sealed"], context["head"]]]
 
-        assert overflow == [7]
-        assert ">+7<" in svgs["chain.svg"]
+        busiest = max(b.tx_count for b in view.blocks)
+        assert busiest == 31
+        assert drawn == [cell_count(b.tx_count, busiest) for b in view.blocks]
+        assert max(drawn) == 24
+
+    def test_no_plus_n_overflow_label_is_drawn(self, svgs: dict[str, str]) -> None:
+        assert not re.search(r">\+\d+<", svgs["chain.svg"])
 
     def test_an_empty_day_is_drawn_as_an_empty_block(self, svgs: dict[str, str]) -> None:
         assert ">empty<" in svgs["chain.svg"]
 
-    def test_the_head_has_one_animated_cell_and_keyframe_per_transaction(self, svgs: dict[str, str]) -> None:
+    def test_the_head_animates_one_cell_per_scaled_cell(self, svgs: dict[str, str]) -> None:
         svg = svgs["chain.svg"]
+        expected = cell_count(7, 31)
 
-        assert len(re.findall(r'class="cell a cell\d+"', svg)) == 7
-        assert "@keyframes cell6{" in svg
-        assert "@keyframes cell7{" not in svg
+        assert len(re.findall(r'class="cell a cell\d+"', svg)) == expected
+        assert f"@keyframes cell{expected - 1}{{" in svg
+        assert f"@keyframes cell{expected}{{" not in svg
 
     def test_the_seal_ticker_has_five_junk_rows_then_the_real_hash(
         self, view: ChainView, svgs: dict[str, str]
@@ -124,9 +147,12 @@ class TestChain:
     def test_the_footer_counts_the_whole_chain_and_the_streaks(
         self, view: ChainView, svgs: dict[str, str]
     ) -> None:
-        text = f"{view.total_txs} txs in {view.chain_days} days · streak {view.streaks.current} · longest {view.streaks.longest}"
+        svg = svgs["chain.svg"]
 
-        assert text in svgs["chain.svg"]
+        for number in (view.total_txs, view.chain_days, view.streaks.current, view.streaks.longest):
+            assert f">{number} " in svg or f"{number} <tspan" in svg or f"{number}</text>" in svg
+        assert "days · streak" in svg
+        assert "· longest" in svg
 
     def test_the_year_strip_has_53_bars_and_one_is_current(self, svgs: dict[str, str]) -> None:
         bars = re.findall(r'<rect class="bar"[^>]*fill-opacity="([^"]+)"', svgs["chain.svg"])
@@ -156,8 +182,9 @@ class TestStack:
             assert row.value in svg
         for name in content.stack.languages:
             assert f">{name}<" in svg
-        for number in (">4292<", ">64<", ">35<"):
+        for number in (">4292<", ">35<"):
             assert number in svg
+        assert "PRs" not in svg
 
     def test_a_key_too_long_for_its_column_fails_loudly(
         self, view: ChainView, content: ProfileContent
@@ -171,7 +198,7 @@ class TestStack:
 
 
 class TestCareer:
-    def test_blocks_are_in_order_and_pulse_in_sequence(self, svgs: dict[str, str]) -> None:
+    def test_nodes_are_in_order_and_pulse_in_sequence(self, svgs: dict[str, str]) -> None:
         svg = svgs["career.svg"]
 
         order = [svg.index(f">{c}<") for c in ("Commercio", "Bitpanda", "Kima", "Aeredium")]
@@ -180,15 +207,54 @@ class TestCareer:
         assert ".blk3{animation-delay:1.8s}" in svg
         assert ".conn0{animation-delay:0.3s}" in svg
 
+    def test_the_line_ends_in_a_dashed_pending_node(
+        self, svgs: dict[str, str], content: ProfileContent
+    ) -> None:
+        svg = svgs["career.svg"]
+
+        assert f">{content.career_next.title}<" in svg
+        assert ">pending<" in svg
+        assert svg.count('stroke-dasharray="4 3"') == 1
+        assert svg.index(">Aeredium<") < svg.index(f">{content.career_next.title}<")
+
+    def test_the_current_role_is_pink_and_the_others_blue(self, svgs: dict[str, str]) -> None:
+        theme = Theme()
+        nodes = re.findall(r'<rect class="blk blk(\d)"[^>]*fill="([^"]+)"', svgs["career.svg"])
+
+        assert [(i, c) for i, c in nodes] == [
+            ("0", theme.primary),
+            ("1", theme.primary),
+            ("2", theme.primary),
+            ("3", theme.accent),
+        ]
+
+    def test_an_unknown_icon_fails_loudly(self, view: ChainView, content: ProfileContent) -> None:
+        bad = dataclasses.replace(content, career=(dataclasses.replace(content.career[0], icon="nope"),))
+
+        with pytest.raises(RenderError, match="unknown icon 'nope'"):
+            SvgRenderer().render_all(view, bad)
+
+    def test_no_icon_is_fetched(self, svgs: dict[str, str]) -> None:
+        assert "<image" not in svgs["career.svg"]
+
 
 class TestNext:
-    def test_headline_mempool_and_links(self, svgs: dict[str, str]) -> None:
+    def test_the_card_carries_the_headline_and_mempool(self, svgs: dict[str, str]) -> None:
         svg = svgs["next.svg"]
 
         assert ">agents x blockchain<" in svg
         assert "mempool: speaking at &amp; attending blockchain conferences" in svg
-        assert ">benwolfaardt.com<" in svg
-        assert ">dm@benwolfaardt.com<" in svg
+
+    def test_each_link_is_its_own_tile_with_its_label_and_tone(self, svgs: dict[str, str]) -> None:
+        theme = Theme()
+
+        assert ">benwolfaardt.com<" in svgs["link-site.svg"]
+        assert theme.primary in svgs["link-site.svg"]
+        assert ">dm@benwolfaardt.com<" in svgs["link-mail.svg"]
+        assert theme.accent in svgs["link-mail.svg"]
+
+    def test_a_tile_keeps_a_transparent_gap_on_its_left(self, svgs: dict[str, str]) -> None:
+        assert '<rect x="12" width="212"' in svgs["link-site.svg"]
 
 
 class TestHeader:
@@ -196,7 +262,10 @@ class TestHeader:
         svg = svgs["header.svg"]
 
         assert ">Ben Wolfaardt<" in svg
-        assert "BLOCK VALIDATED · benwolfaardt" in svg
+        assert ">BLOCK VALIDATED<" in svg
+        assert "benwolfaardt" not in svg
+        assert svg.count('class="live"') == 1
+        assert "@keyframes live{" in svg
         assert "ZA → IT" in svg
         assert "in crypto since 2017" in svg
         assert svg.count('class="wave"') == 2
@@ -205,6 +274,7 @@ class TestHeader:
 def test_heights_match_the_declared_budget(svgs: dict[str, str]) -> None:
     for name, height in HEIGHTS.items():
         assert ET.fromstring(svgs[f"{name}.svg"]).get("height") == str(height)
+    assert ET.fromstring(svgs["link-site.svg"]).get("height") == str(HEIGHTS["next"])
 
 
 class TestAssetWriter:
@@ -220,3 +290,12 @@ class TestAssetWriter:
 
         assert writer.write({"a.svg": "<svg/>", "b.svg": "<svg x='1'/>"}) == ["b.svg"]
         assert (tmp_path / "b.svg").read_text() == "<svg x='1'/>"
+
+
+class TestCellCount:
+    @pytest.mark.parametrize(
+        ("count", "busiest", "expected"),
+        [(92, 92, 24), (4, 92, 2), (2, 92, 1), (44, 92, 12), (1, 92, 1), (0, 92, 0), (0, 0, 0), (5, 5, 24)],
+    )
+    def test_scales_to_the_busiest_block_and_rounds_up(self, count: int, busiest: int, expected: int) -> None:
+        assert cell_count(count, busiest) == expected

@@ -1,4 +1,4 @@
-"""The portfolio palette, approximated from its oklch tokens."""
+"""The portfolio palette, softened: one quiet blue, pink for what is live or next."""
 
 from __future__ import annotations
 
@@ -7,14 +7,18 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class Theme:
-    background: str = "#030c17"
-    hero: str = "#011b35"
-    card: str = "#071727"
-    border: str = "#1e2f41"
-    muted: str = "#8291a1"
-    primary: str = "#00a6f4"
-    ring: str = "#00c6e2"
+    background: str = "#09131f"
+    hero: str = "#0b2036"
+    card: str = "#0e1c2d"
+    border: str = "#1c3048"
+    muted: str = "#74869a"
+    primary: str = "#6cb4ee"
+    cell: str = "#2f6f9e"
+    ring: str = "#5cc8d8"
     purple: str = "#9172fe"
     accent: str = "#ed6aff"
-    text: str = "#fafafa"
+    online: str = "#3fb950"
+    text: str = "#e8eef5"
+    radius: int = 14
     font: str = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+    sans: str = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"

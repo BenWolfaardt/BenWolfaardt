@@ -116,17 +116,22 @@ def wave_path(*, base: float, amplitude: float, phase: float, height: int, width
 
 
 def career_css(blocks: int) -> str:
-    """The portfolio's `chain-pulse`: block i lights at i*step, its connector half a step earlier."""
+    """The portfolio's `chain-pulse`: node i lights at i*step, its connector half a step earlier."""
     loop = CAREER_STEP * blocks
     rules = [
         f".blk{{animation:chain-pulse {loop:.1f}s linear infinite}}",
         f".conn{{animation:chain-conn {loop:.1f}s linear infinite}}",
-        "@keyframes chain-pulse{0%,22%,100%{stroke-opacity:.5;fill-opacity:.1}8%{stroke-opacity:1;fill-opacity:.32}}",
-        "@keyframes chain-conn{0%,30%,100%{opacity:.25}10%{opacity:.9}}",
+        "@keyframes chain-pulse{0%,22%,100%{stroke-opacity:.45;fill-opacity:.1}8%{stroke-opacity:1;fill-opacity:.3}}",
+        "@keyframes chain-conn{0%,30%,100%{opacity:.3}10%{opacity:.9}}",
     ]
     rules += [f".blk{i}{{animation-delay:{i * CAREER_STEP:.1f}s}}" for i in range(blocks)]
     rules += [f".conn{i}{{animation-delay:{(i + 0.5) * CAREER_STEP:.1f}s}}" for i in range(blocks - 1)]
     return "\n".join(rules)
+
+
+def live_css() -> str:
+    """The online dot fades out and back in."""
+    return ".live{animation:live 2.4s ease-in-out infinite}@keyframes live{0%,100%{opacity:1}50%{opacity:.2}}"
 
 
 def cursor_css() -> str:

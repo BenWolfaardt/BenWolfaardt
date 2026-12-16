@@ -199,7 +199,7 @@ def test_stats_reads_the_three_counts() -> None:
 
     stats = adapter.stats("BenWolfaardt", date(2025, 12, 17), date(2026, 12, 16))
 
-    assert stats == ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
+    assert stats == ProfileStats(contributions=4292, public_repos=35)
 
 
 def test_stats_over_a_year_is_a_programming_error() -> None:

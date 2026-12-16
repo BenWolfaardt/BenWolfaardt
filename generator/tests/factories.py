@@ -12,7 +12,7 @@ from tests.fakes import FakeClock, FakeContributions, FakeRecentCommits, FakeSta
 
 TODAY = date(2026, 12, 16)
 CONFIG = Path(__file__).resolve().parents[1] / "configs" / "profile.yaml"
-STATS = ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
+STATS = ProfileStats(contributions=4292, public_repos=35)
 
 
 def make_view(*, labelled: bool = True, head_count: int = 7) -> ChainView:

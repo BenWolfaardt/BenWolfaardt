@@ -2,12 +2,12 @@
 {% block bg %}{{ t.hero }}{% endblock %}
 {% block css %}{{ css|safe }}{% endblock %}
 {% block body %}
-<path class="wave" d="{{ wave_a }}" fill="{{ t.primary }}" fill-opacity=".14"/>
-<path class="wave" d="{{ wave_b }}" fill="{{ t.ring }}" fill-opacity=".10"/>
-<circle cx="24" cy="19" r="4" fill="{{ t.ring }}"/>
-<text x="36" y="23" font-size="11" letter-spacing="2" fill="{{ t.primary }}">BLOCK VALIDATED · {{ login }}</text>
-<text x="16" y="50" font-size="26" font-weight="700" fill="{{ t.text }}">{{ ident.validator }}</text>
-<text x="16" y="68" font-size="12" fill="{{ t.muted }}">{{ ident.role }} · {{ ident.focus }} focus</text>
-<text x="{{ right }}" y="23" font-size="12" text-anchor="end" fill="{{ t.text }}">{{ ident.origin }} → {{ ident.home }}</text>
-<text x="{{ right }}" y="44" font-size="12" text-anchor="end" fill="{{ t.muted }}">in crypto since {{ ident.in_crypto_since }}</text>
+<path class="wave" d="{{ wave_a }}" fill="{{ t.primary }}" fill-opacity=".12"/>
+<path class="wave" d="{{ wave_b }}" fill="{{ t.ring }}" fill-opacity=".09"/>
+<circle class="live" cx="29" cy="20" r="4" fill="{{ t.online }}"/>
+<text class="s" x="42" y="24" font-size="11" letter-spacing="2" fill="{{ t.primary }}">BLOCK VALIDATED</text>
+<text class="s" x="24" y="52" font-size="26" font-weight="700" fill="{{ t.text }}">{{ ident.validator }}</text>
+<text class="s" x="24" y="70" font-size="12.5" fill="{{ t.muted }}">{{ ident.role }} · {{ ident.focus }} focus</text>
+<text class="s" x="{{ right }}" y="24" font-size="12.5" font-weight="600" text-anchor="end" fill="{{ t.text }}">{{ ident.origin }} → {{ ident.home }}</text>
+<text class="s" x="{{ right }}" y="44" font-size="12" text-anchor="end" fill="{{ t.muted }}">in crypto since {{ ident.in_crypto_since }}</text>
 {% endblock %}

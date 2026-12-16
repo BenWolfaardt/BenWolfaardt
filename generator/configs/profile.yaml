@@ -18,14 +18,17 @@ stack:
   languages: [Go, Python, Rust, TypeScript, Solidity]
 
 career:
-  - { company: Commercio, role: Blockchain Developer, years: "2021-22" }
-  - { company: Bitpanda, role: Blockchain Engineer, years: "2022-23" }
-  - { company: Kima, role: Engineering Lead, years: "2024-26" }
-  - { company: Aeredium, role: Blockchain Lead, years: "2026-now" }
+  - { company: Commercio, role: Blockchain Developer, years: "2021-22", icon: terminal }
+  - { company: Bitpanda, role: Blockchain Engineer, years: "2022-23", icon: cube }
+  - { company: Kima, role: Engineering Lead, years: "2024-26", icon: network }
+  - { company: Aeredium, role: Blockchain Lead, years: "2026-now", icon: shield-check }
+
+# The dashed node at the end of the career line.
+career_next: { title: "Staff · Head of", icon: trend-up }
 
 next_block:
   headline: agents x blockchain
   mempool: speaking at & attending blockchain conferences
   links:
-    - { label: benwolfaardt.com, url: "https://benwolfaardt.com" }
-    - { label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com" }
+    - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com", icon: arrow-up-right, tone: primary }
+    - { name: mail, label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com", icon: envelope-simple, tone: accent }

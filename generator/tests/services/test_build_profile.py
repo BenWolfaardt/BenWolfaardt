@@ -15,7 +15,7 @@ TODAY = date(2026, 12, 16)
 SINCE = TODAY - timedelta(days=60)
 
 
-STATS = ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
+STATS = ProfileStats(contributions=4292, public_repos=35)
 
 
 def _service(

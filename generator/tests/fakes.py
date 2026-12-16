@@ -56,7 +56,7 @@ class FakeClock:
 
 class FakeStats:
     def __init__(self, stats: ProfileStats | None = None) -> None:
-        self._stats = stats or ProfileStats(contributions=0, pull_requests=0, public_repos=0)
+        self._stats = stats or ProfileStats(contributions=0, public_repos=0)
         self.fail_with: str | None = None
         self.calls: list[tuple[str, date, date]] = []
 

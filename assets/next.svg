@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="64" viewBox="0 0 880 64" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="64" viewBox="0 0 432 64" role="img" aria-labelledby="t d">
 <title id="t">Where I am headed</title>
-<desc id="d">Next block: agents x blockchain. Mempool: speaking at &amp; attending blockchain conferences. Links: benwolfaardt.com, dm@benwolfaardt.com.</desc>
+<desc id="d">Next block: agents x blockchain. Mempool: speaking at &amp; attending blockchain conferences.</desc>
 <style>
 text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
 .cursor{animation:blink 1s steps(1) infinite}@keyframes blink{0%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
-<rect width="880" height="64" fill="#030c17"/>
-<text x="16" y="19" font-size="11" letter-spacing="2" fill="#8291a1">NEXT BLOCK</text>
-<text x="16" y="42" font-size="20" font-weight="700" fill="#00c6e2">agents x blockchain</text>
-<rect class="cursor" x="250" y="27" width="10" height="18" fill="#00c6e2"/>
-<text x="16" y="58" font-size="11" fill="#8291a1">mempool: speaking at &amp; attending blockchain conferences</text>
-<rect x="544.5" y="15.5" width="142" height="33" fill="none" stroke="#00a6f4"/>
-<text x="615.5" y="36" font-size="12" text-anchor="middle" fill="#fafafa">benwolfaardt.com</text>
-<rect x="699.5" y="15.5" width="164" height="33" fill="none" stroke="#00a6f4"/>
-<text x="781.5" y="36" font-size="12" text-anchor="middle" fill="#fafafa">dm@benwolfaardt.com</text>
-<rect x=".5" y=".5" width="879" height="63" fill="none" stroke="#1e2f41"/>
+<defs><clipPath id="panel"><rect x="0" width="432" height="64" rx="14"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="0" width="432" height="64" fill="#09131f"/>
+<text class="s" x="24" y="20" font-size="10.5" letter-spacing="2" fill="#74869a">NEXT BLOCK</text>
+<text x="24" y="44" font-size="20" font-weight="700" fill="#6cb4ee">agents x blockchain</text>
+<rect class="cursor" x="258" y="29" width="10" height="18" rx="2" fill="#ed6aff"/>
+<text class="s" x="24" y="59" font-size="11.5" fill="#74869a">mempool: speaking at &amp; attending blockchain conferences</text>
+</g>
 </svg>

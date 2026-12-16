@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import math
 
 from dataclasses import dataclass
 from typing import Any
 
-from profile_gen.adapters.render import keyframes
+from profile_gen.adapters.render import icons, keyframes
 from profile_gen.core.exceptions import RenderError
 from profile_gen.core.models.block import Block
 from profile_gen.core.models.chain_view import ChainView
@@ -16,20 +17,24 @@ from profile_gen.core.models.theme import Theme
 
 
 WIDTH = 880
-PAD = 16
+PAD = 24
 CHAR_W = 7.2
 """Advance of one 12px monospace character. Layouts leave slack because the real font varies."""
 
-HEIGHTS = {"header": 88, "chain": 272, "stack": 120, "career": 76, "next": 64}
+HEIGHTS = {"header": 88, "chain": 284, "stack": 142, "career": 132, "next": 64}
 
-BLOCK_W = 99
-BLOCK_H = 150
-GAP = 8
+BLOCK_W = 93
+BLOCK_H = 156
+GAP = 12
 PITCH = BLOCK_W + GAP
-BLOCK_Y = 46
-CELL = 12
-CELL_STEP = 15
+CHAIN_PAD = 26
+BLOCK_Y = 50
+CELL = 9
+CELL_STEP = 12
 CELL_COLS = 6
+MAX_CELLS = 24
+LINK_W = 224
+LINK_INSET = 12
 _MAX_KEY = 8
 _MAX_LABEL = 56
 
@@ -44,19 +49,21 @@ class Panel:
     title: str
     desc: str
     context: dict[str, Any]
+    width: int = WIDTH
+    inset: int = 0
+    """Transparent pixels on the left, so a tile in a row of images keeps a gap from its neighbour."""
 
 
 def header_panel(content: ProfileContent, theme: Theme) -> Panel:
     ident = content.identity
     desc = (
-        f"Block validated, {content.login.lower()}. Validator {ident.validator}. {ident.role}, "
+        f"Block validated. Validator {ident.validator}. {ident.role}, "
         f"{ident.focus} focus. {ident.origin} to {ident.home}. In crypto since {ident.in_crypto_since}."
     )
     context: dict[str, Any] = {
         "t": theme,
-        "login": content.login.lower(),
         "ident": ident,
-        "css": keyframes.wave_css(),
+        "css": keyframes.wave_css() + keyframes.live_css(),
         "wave_a": keyframes.wave_path(base=79, amplitude=4, phase=0.0, height=HEIGHTS["header"]),
         "wave_b": keyframes.wave_path(base=82, amplitude=3, phase=2.1, height=HEIGHTS["header"]),
         "right": WIDTH - PAD,
@@ -69,12 +76,19 @@ def header_panel(content: ProfileContent, theme: Theme) -> Panel:
 def chain_panel(view: ChainView, theme: Theme) -> Panel:
     blocks = view.blocks
     head = blocks[-1]
-    sealed = [_block_context(b, i) for i, b in enumerate(blocks[:-1])]
-    sealed[0]["oldest"] = True
-    head_ctx = _block_context(head, len(blocks) - 1)
+    busiest = max(b.tx_count for b in blocks)
+    sealed = [_block_context(b, i, busiest) for i, b in enumerate(blocks[:-1])]
+    head_ctx = _block_context(head, len(blocks) - 1, busiest)
     head_ctx["ticks"] = [_junk_hash(head, k) for k in range(keyframes.TICK_ROWS)]
-    pending_x = PAD + len(blocks) * PITCH
-    css = keyframes.chain_css(head_cells=len(head.txs), pitch=PITCH)
+    pending_x = CHAIN_PAD + len(blocks) * PITCH
+    css = keyframes.chain_css(head_cells=len(head_ctx["cells"]), pitch=PITCH)
+    footer_parts = [
+        (str(view.total_txs), "txs in"),
+        (str(view.chain_days), "days · streak"),
+        (str(view.streaks.current), "· longest"),
+        (str(view.streaks.longest), ""),
+    ]
+    footer = " ".join(f"{value} {label}".strip() for value, label in footer_parts)
     context: dict[str, Any] = {
         "t": theme,
         "css": css,
@@ -85,19 +99,19 @@ def chain_panel(view: ChainView, theme: Theme) -> Panel:
         "block_y": BLOCK_Y,
         "block_w": BLOCK_W,
         "block_h": BLOCK_H,
+        "link_y": BLOCK_Y + 34,
+        "gap": GAP,
         "head_label": f"head #{head.height} {head.short_hash}",
+        "left": PAD,
         "right": WIDTH - PAD,
-        "strip": _strip(view, theme),
-        "footer": (
-            f"{view.total_txs} txs in {view.chain_days} days · streak {view.streaks.current}"
-            f" · longest {view.streaks.longest}"
-        ),
+        "strip": _strip(view),
+        "footer_parts": footer_parts,
         "latest": _latest_label(view),
-        "footer_y": HEIGHTS["chain"] - 14,
+        "footer_y": HEIGHTS["chain"] - 12,
     }
     desc = (
         f"Block explorer of the last {len(blocks)} days. Head block {head.height}, hash {head.short_hash}, "
-        f"{head.tx_count} transactions on {head.day.isoformat()}. {context['footer']}."
+        f"{head.tx_count} transactions on {head.day.isoformat()}. {footer}."
     )
     return Panel(
         "chain",
@@ -109,29 +123,39 @@ def chain_panel(view: ChainView, theme: Theme) -> Panel:
     )
 
 
-def _block_context(block: Block, slot: int) -> dict[str, Any]:
-    x = PAD + slot * PITCH
+def cell_count(tx_count: int, busiest: int) -> int:
+    """Cells drawn for a block. The busiest block in view fills `MAX_CELLS` and the rest scale to it,
+    rounded up so a quiet day never vanishes."""
+    if tx_count <= 0 or busiest <= 0:
+        return 0
+    return math.ceil(tx_count / busiest * MAX_CELLS)
+
+
+def _block_context(block: Block, slot: int, busiest: int) -> dict[str, Any]:
+    x = CHAIN_PAD + slot * PITCH
+    count = cell_count(block.tx_count, busiest)
     cells = [
         {
-            "x": x + 10 + (i % CELL_COLS) * CELL_STEP,
-            "y": BLOCK_Y + 86 + (i // CELL_COLS) * CELL_STEP,
+            "x": x + 11 + (i % CELL_COLS) * CELL_STEP,
+            "y": BLOCK_Y + 98 + (i // CELL_COLS) * CELL_STEP,
             "i": i,
+            "last": i == count - 1,
         }
-        for i in range(len(block.txs))
+        for i in range(count)
     ]
     return {
         "x": x,
         "y": BLOCK_Y,
-        "tx": x + 10,
-        "right": x + BLOCK_W - 10,
+        "tx": x + 11,
+        "slot": slot,
+        "link_x1": x - GAP,
+        "link_x2": x,
         "height": block.height,
         "date": block.day.strftime("%m-%d"),
         "hash": block.short_hash,
         "count": block.tx_count,
-        "overflow": block.overflow,
         "empty": block.tx_count == 0,
         "cells": cells,
-        "oldest": False,
     }
 
 
@@ -140,10 +164,11 @@ def _junk_hash(block: Block, k: int) -> str:
     return hashlib.sha256(f"{block.hash}:{k}".encode()).hexdigest()[:4]
 
 
-def _strip(view: ChainView, theme: Theme) -> dict[str, Any]:
+def _strip(view: ChainView) -> dict[str, Any]:
     weeks = view.weeks
     top_total = max((w.total for w in weeks), default=0)
-    pitch = (WIDTH - 2 * PAD + 4) / len(weeks)
+    span = WIDTH - 2 * PAD
+    pitch = span / len(weeks)
     bottom = HEIGHTS["chain"] - 38
     bars = []
     for i, week in enumerate(weeks):
@@ -152,7 +177,7 @@ def _strip(view: ChainView, theme: Theme) -> dict[str, Any]:
             {
                 "x": round(PAD + i * pitch, 1),
                 "y": bottom - height,
-                "w": round(pitch - 4, 1),
+                "w": round(pitch - 2, 1),
                 "h": height,
                 "current": week.is_current,
             }
@@ -181,30 +206,30 @@ def stack_panel(view: ChainView, content: ProfileContent, theme: Theme) -> Panel
             raise RenderError(panel_name, detail)
         rows.append(
             {
-                "y": 44 + i * 18,
+                "y": 54 + i * 18,
                 "key": row.key,
                 "value": row.value,
-                "lead_x2": 110,
+                "lead_x2": 118,
                 "lead_x1": round(PAD + len(row.key) * CHAR_W + 6),
             }
         )
     stats = view.stats
     items = [
-        ("repos", str(stats.public_repos)),
-        ("contributions (1y)", str(stats.contributions)),
-        ("PRs (1y)", str(stats.pull_requests)),
-        ("streak", str(view.streaks.current)),
-        ("longest", str(view.streaks.longest)),
+        ("repos", str(stats.public_repos), False),
+        ("contributions (1y)", str(stats.contributions), False),
+        ("streak", str(view.streaks.current), True),
+        ("longest", str(view.streaks.longest), False),
     ]
     cursor = float(PAD)
     placed = []
-    for label, value in items:
+    for label, value, hot in items:
         placed.append(
             {
                 "x": round(cursor),
                 "label": label,
                 "value": value,
                 "vx": round(cursor + (len(label) + 1) * CHAR_W),
+                "hot": hot,
             }
         )
         cursor += (len(label) + 1 + len(value)) * CHAR_W + 28
@@ -223,54 +248,120 @@ def stack_panel(view: ChainView, content: ProfileContent, theme: Theme) -> Panel
     desc = (
         "Stack: "
         + "; ".join(f"{r.key} {r.value}" for r in content.stack.rows)
-        + f". {stats.public_repos} public repositories, {stats.contributions} contributions and {stats.pull_requests} "
-        f"pull requests in the last year. Languages: {', '.join(languages)}."
+        + f". {stats.public_repos} public repositories and {stats.contributions} contributions in the last "
+        f"year. Languages: {', '.join(languages)}."
     )
-    context: dict[str, Any] = {"t": theme, "rows": rows, "stats": placed, "bar": bar}
+    context: dict[str, Any] = {"t": theme, "rows": rows, "stats": placed, "bar": bar, "left": PAD}
     return Panel("stack", "stack.svg.j2", HEIGHTS["stack"], "What I build with", desc, context)
+
+
+def _icon(panel: str, name: str, x: float, y: float, size: float, color: str) -> dict[str, Any]:
+    return {
+        "d": icons.icon_path(panel, name),
+        "x": round(x, 1),
+        "y": round(y, 1),
+        "size": size,
+        "color": color,
+    }
 
 
 def career_panel(content: ProfileContent, theme: Theme) -> Panel:
     n = len(content.career)
-    link = 24
-    width = (WIDTH - 2 * PAD - link * (n - 1)) / n
-    blocks = [
-        {
-            "i": i,
-            "x": round(PAD + i * (width + link), 1),
-            "w": round(width, 1),
-            "company": b.company,
-            "role": b.role,
-            "years": b.years,
-            "years_x": round(PAD + i * (width + link) + width - 12, 1),
-            "conn_x1": round(PAD + i * (width + link) + width, 1),
-            "conn_x2": round(PAD + (i + 1) * (width + link), 1),
-            "last": i == n - 1,
-        }
-        for i, b in enumerate(content.career)
-    ]
-    desc = "Previous blocks: " + "; ".join(f"{b.company}, {b.role}, {b.years}" for b in content.career) + "."
-    context = {"t": theme, "blocks": blocks, "css": keyframes.career_css(n), "block_y": 12, "block_h": 52}
+    slots = n + 1
+    column = (WIDTH - 2 * PAD) / slots
+    node = 46
+    top = 18
+    centre_y = top + node / 2
+    nodes = []
+    for i, role in enumerate(content.career):
+        cx = PAD + (i + 0.5) * column
+        current = i == n - 1
+        nodes.append(
+            {
+                "i": i,
+                "cx": round(cx, 1),
+                "x": round(cx - node / 2, 1),
+                "company": role.company,
+                "role": role.role,
+                "years": role.years,
+                "current": current,
+                "icon": _icon(
+                    "career",
+                    role.icon,
+                    cx - 12,
+                    centre_y - 12,
+                    24,
+                    theme.accent if current else theme.primary,
+                ),
+                "conn_x1": round(cx + node / 2 + 10, 1),
+                "conn_x2": round(cx + column - node / 2 - 10, 1),
+            }
+        )
+    pending_cx = PAD + (n + 0.5) * column
+    pending = {
+        "cx": round(pending_cx, 1),
+        "x": round(pending_cx - node / 2, 1),
+        "title": content.career_next.title,
+        "icon": _icon("career", content.career_next.icon, pending_cx - 12, centre_y - 12, 24, theme.accent),
+    }
+    desc = (
+        "Previous roles: "
+        + "; ".join(f"{b.company}, {b.role}, {b.years}" for b in content.career)
+        + f". Heading toward: {content.career_next.title}."
+    )
+    context = {
+        "t": theme,
+        "nodes": nodes,
+        "pending": pending,
+        "css": keyframes.career_css(n),
+        "top": top,
+        "node": node,
+        "centre_y": centre_y,
+        "text_y": top + node + 24,
+    }
     return Panel("career", "career.svg.j2", HEIGHTS["career"], "Where I have been", desc, context)
 
 
-def next_panel(content: ProfileContent, theme: Theme) -> Panel:
+def next_panels(content: ProfileContent, theme: Theme) -> list[Panel]:
+    """The next-block card, then one tile per link. Each tile is its own image so the README can link it."""
     nxt = content.next_block
-    buttons = []
-    cursor = float(WIDTH - PAD)
-    for link in reversed(nxt.links):
-        w = round(len(link.label) * CHAR_W + 28)
-        cursor -= w
-        buttons.append({"x": round(cursor), "w": w, "label": link.label})
-        cursor -= 12
-    buttons.reverse()
-    context: dict[str, Any] = {
+    card_w = WIDTH - LINK_W * len(nxt.links)
+    desc = f"Next block: {nxt.headline}. Mempool: {nxt.mempool}."
+    card_context: dict[str, Any] = {
         "t": theme,
         "headline": nxt.headline,
         "mempool": _clip(f"mempool: {nxt.mempool}", 64),
         "cursor_x": round(PAD + len(nxt.headline) * 12 + 6),
-        "buttons": buttons,
         "css": keyframes.cursor_css(),
+        "left": PAD,
     }
-    desc = f"Next block: {nxt.headline}. Mempool: {nxt.mempool}. Links: {', '.join(link.label for link in nxt.links)}."
-    return Panel("next", "next.svg.j2", HEIGHTS["next"], "Where I am headed", desc, context)
+    panels = [
+        Panel("next", "next.svg.j2", HEIGHTS["next"], "Where I am headed", desc, card_context, width=card_w)
+    ]
+    for link in nxt.links:
+        body = LINK_W - LINK_INSET
+        content_w = 16 + 8 + len(link.label) * CHAR_W
+        start = LINK_INSET + (body - content_w) / 2
+        tone = theme.accent if link.tone == "accent" else theme.primary
+        context = {
+            "t": theme,
+            "tone": tone,
+            "label": link.label,
+            "text_x": round(start + 24, 1),
+            "icon": _icon(f"link-{link.name}", link.icon, start, HEIGHTS["next"] / 2 - 8, 16, tone),
+            "body": body,
+            "mid": HEIGHTS["next"] / 2,
+        }
+        panels.append(
+            Panel(
+                f"link-{link.name}",
+                "link.svg.j2",
+                HEIGHTS["next"],
+                link.label,
+                f"Link: {link.label}",
+                context,
+                width=LINK_W,
+                inset=LINK_INSET,
+            )
+        )
+    return panels

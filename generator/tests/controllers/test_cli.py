@@ -45,7 +45,7 @@ def wired(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(Path(__file__).parent)  # no stray .env
 
 
-def test_generate_writes_the_five_panels(
+def test_generate_writes_the_panels_and_link_tiles(
     wired: None, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     code = cli.main(["generate", "--config", str(CONFIG), "--out", str(tmp_path)])
@@ -55,6 +55,8 @@ def test_generate_writes_the_five_panels(
         "career.svg",
         "chain.svg",
         "header.svg",
+        "link-mail.svg",
+        "link-site.svg",
         "next.svg",
         "stack.svg",
     ]

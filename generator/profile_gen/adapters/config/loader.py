@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 import yaml
 
@@ -12,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, PositiveInt, StrictStr, Valid
 from profile_gen.core.exceptions import ConfigError
 from profile_gen.core.models.profile_content import (
     CareerBlock,
+    CareerNext,
     Identity,
     Link,
     NextBlock,
@@ -48,11 +50,20 @@ class _CareerBlock(_Strict):
     company: StrictStr
     role: StrictStr
     years: StrictStr
+    icon: StrictStr
+
+
+class _CareerNext(_Strict):
+    title: StrictStr
+    icon: StrictStr
 
 
 class _Link(_Strict):
+    name: StrictStr
     label: StrictStr
     url: StrictStr
+    icon: StrictStr
+    tone: Literal["primary", "accent"]
 
 
 class _NextBlock(_Strict):
@@ -67,6 +78,7 @@ class _Content(_Strict):
     identity: _Identity
     stack: _Stack
     career: tuple[_CareerBlock, ...] = Field(min_length=1)
+    career_next: _CareerNext
     next_block: _NextBlock
 
 
@@ -100,10 +112,16 @@ def _to_core(schema: _Content) -> ProfileContent:
             rows=tuple(StackRow(key=r.key, value=r.value) for r in schema.stack.rows),
             languages=schema.stack.languages,
         ),
-        career=tuple(CareerBlock(company=c.company, role=c.role, years=c.years) for c in schema.career),
+        career=tuple(
+            CareerBlock(company=c.company, role=c.role, years=c.years, icon=c.icon) for c in schema.career
+        ),
+        career_next=CareerNext(title=schema.career_next.title, icon=schema.career_next.icon),
         next_block=NextBlock(
             headline=schema.next_block.headline,
             mempool=schema.next_block.mempool,
-            links=tuple(Link(label=link.label, url=link.url) for link in schema.next_block.links),
+            links=tuple(
+                Link(name=x.name, label=x.label, url=x.url, icon=x.icon, tone=x.tone)
+                for x in schema.next_block.links
+            ),
         ),
     )

@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{{ height }}" viewBox="0 0 880 {{ height }}" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-labelledby="t d">
 <title id="t">{{ title }}</title>
 <desc id="d">{{ desc }}</desc>
 <style>
 text{font-family:{{ t.font|safe }};white-space:pre}
+.s{font-family:{{ t.sans|safe }}}
 {% block css %}{% endblock %}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
-<rect width="880" height="{{ height }}" fill="{% block bg %}{{ t.background }}{% endblock %}"/>
+<defs><clipPath id="panel"><rect x="{{ inset }}" width="{{ width - inset }}" height="{{ height }}" rx="{{ t.radius }}"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="{{ inset }}" width="{{ width - inset }}" height="{{ height }}" fill="{% block bg %}{{ t.background }}{% endblock %}"/>
 {% block body %}{% endblock %}
-<rect x=".5" y=".5" width="879" height="{{ height - 1 }}" fill="none" stroke="{{ t.border }}"/>
+</g>
 </svg>

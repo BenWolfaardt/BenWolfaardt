@@ -9,23 +9,13 @@ from profile_gen.core.models.contribution_day import ContributionDay
 
 
 def compute_streaks(days: Sequence[ContributionDay]) -> Streaks:
-    """Longest run of active days, and the run alive now.
+    """Longest run of active days, and the run that ends on the last day.
 
-    The last entry is today. A run is still alive when today is empty but yesterday was active,
-    because the day is not over.
+    The last day is complete, so an empty one ends the current streak.
     """
     longest = 0
     run = 0
     for entry in days:
         run = run + 1 if entry.count > 0 else 0
         longest = max(longest, run)
-
-    ending = list(days)
-    if ending and ending[-1].count == 0:
-        ending = ending[:-1]
-    current = 0
-    for entry in reversed(ending):
-        if entry.count == 0:
-            break
-        current += 1
-    return Streaks(current=current, longest=longest)
+    return Streaks(current=run, longest=longest)

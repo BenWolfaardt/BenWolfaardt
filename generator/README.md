@@ -4,7 +4,7 @@ Generates the five SVG panels of the GitHub profile README into `../assets/`. A 
 
 ## What it draws
 
-A block explorer over the GitHub contribution calendar. One block is one day and one transaction is one contribution. Each block's hash is `sha256(f"{ISO day}:{tx_count}:{prev_hash}")`, chained from a genesis previous hash of 64 zeros. The chain starts at the first day with contributions, and the panel shows the last 8 blocks.
+A block explorer over the GitHub contribution calendar. One block is one day and one transaction is one contribution. Each block's hash is `sha256(f"{ISO day}:{tx_count}:{prev_hash}")`, chained from a genesis previous hash of 64 zeros. The chain starts at the first day with contributions, and the panel shows the last 8 blocks. The head is the last complete UTC day, so a run at any hour has a full day to draw.
 
 Public commit labels come from the public events feed (one compare call per push to a repo owned by the login). Most work is private, so labels are sparse and the panel degrades to unlabelled cells.
 

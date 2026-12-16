@@ -9,19 +9,19 @@ from tests.core.builders import make_days
 START = date(2026, 1, 1)
 
 
-def test_current_streak_counts_back_from_today() -> None:
+def test_current_streak_counts_back_from_the_last_day() -> None:
     streaks = compute_streaks(make_days(START, [0, 1, 0, 2, 3, 1]))
 
     assert streaks.current == 3
 
 
-def test_current_streak_survives_an_empty_today() -> None:
+def test_an_empty_last_day_ends_the_current_streak() -> None:
     streaks = compute_streaks(make_days(START, [0, 1, 2, 0]))
 
-    assert streaks.current == 2
+    assert (streaks.current, streaks.longest) == (0, 2)
 
 
-def test_current_streak_is_zero_after_two_empty_days() -> None:
+def test_current_streak_is_zero_after_empty_days() -> None:
     streaks = compute_streaks(make_days(START, [1, 2, 0, 0]))
 
     assert streaks.current == 0

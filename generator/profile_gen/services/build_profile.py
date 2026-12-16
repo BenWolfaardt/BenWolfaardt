@@ -54,10 +54,10 @@ class BuildProfileService:
         self._commit_limit = commit_limit
 
     def run(self, request: BuildProfileRequest) -> BuildProfileResult:
-        today = self._clock.today()
-        days = self._contributions.days(request.login, request.since, today)
+        last_day = self._clock.today() - timedelta(days=1)
+        days = self._contributions.days(request.login, request.since, last_day)
         commits, labelled = self._recent_commits(request.login)
-        stats = self._stats.stats(request.login, today - timedelta(days=_STATS_DAYS - 1), today)
+        stats = self._stats.stats(request.login, last_day - timedelta(days=_STATS_DAYS - 1), last_day)
         blocks = build_chain(days, commits)
         return BuildProfileResult(
             view=ChainView(

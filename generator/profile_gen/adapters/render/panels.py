@@ -191,7 +191,7 @@ def stack_panel(view: ChainView, content: ProfileContent, theme: Theme) -> Panel
     stats = view.stats
     items = [
         ("repos", str(stats.public_repos)),
-        ("commits (1y)", str(stats.commits)),
+        ("contributions (1y)", str(stats.contributions)),
         ("PRs (1y)", str(stats.pull_requests)),
         ("streak", str(view.streaks.current)),
         ("longest", str(view.streaks.longest)),
@@ -223,7 +223,7 @@ def stack_panel(view: ChainView, content: ProfileContent, theme: Theme) -> Panel
     desc = (
         "Stack: "
         + "; ".join(f"{r.key} {r.value}" for r in content.stack.rows)
-        + f". {stats.public_repos} public repositories, {stats.commits} commits and {stats.pull_requests} "
+        + f". {stats.public_repos} public repositories, {stats.contributions} contributions and {stats.pull_requests} "
         f"pull requests in the last year. Languages: {', '.join(languages)}."
     )
     context: dict[str, Any] = {"t": theme, "rows": rows, "stats": placed, "bar": bar}

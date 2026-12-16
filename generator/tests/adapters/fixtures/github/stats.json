@@ -1,7 +1,7 @@
 {
   "data": {
     "user": {
-      "contributionsCollection": { "totalCommitContributions": 812, "totalPullRequestContributions": 64 },
+      "contributionsCollection": { "contributionCalendar": { "totalContributions": 4292 }, "totalPullRequestContributions": 64 },
       "repositories": { "totalCount": 35 }
     }
   }

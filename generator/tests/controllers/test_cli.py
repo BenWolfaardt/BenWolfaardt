@@ -22,7 +22,7 @@ def _github(request: httpx.Request) -> httpx.Response:
     if request.url.path.endswith("/events/public"):
         return httpx.Response(200, json=[])
     variables = graphql_variables(request)
-    if "contributionCalendar" in request.content.decode():
+    if "contributionDays" in request.content.decode():
         start = date.fromisoformat(variables["from"][:10])
         end = date.fromisoformat(variables["to"][:10])
         counts = {start + timedelta(days=i): 1 + i % 4 for i in range((end - start).days + 1)}

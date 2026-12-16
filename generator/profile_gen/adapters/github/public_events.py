@@ -55,7 +55,7 @@ class GitHubPublicCommitsAdapter:
         pushes = self._own_pushes(login)[: self._max_pushes]
         found: list[tuple[datetime, PublicCommit]] = []
         for push in pushes:
-            found.extend(self._commits_of(push))
+            found.extend(self._commits_of(push, login))
         found.sort(key=lambda pair: pair[0], reverse=True)
         return [commit for _, commit in found[:limit]]
 
@@ -70,7 +70,7 @@ class GitHubPublicCommitsAdapter:
                 break
         return pushes
 
-    def _commits_of(self, push: dict[str, Any]) -> list[tuple[datetime, PublicCommit]]:
+    def _commits_of(self, push: dict[str, Any], login: str) -> list[tuple[datetime, PublicCommit]]:
         repo_full = push["repo"]["name"]
         before, head = push["payload"]["before"], push["payload"]["head"]
         if before == _NO_PARENT:
@@ -80,7 +80,7 @@ class GitHubPublicCommitsAdapter:
             compared = self._get_json_or_none(f"/repos/{repo_full}/compare/{before}...{head}", {})
             raw_commits = compared["commits"] if compared is not None else []
         repo = repo_full.split("/", 1)[1]
-        return [_to_commit(raw, repo) for raw in raw_commits]
+        return [_to_commit(raw, repo) for raw in raw_commits if _authored_by(raw, login)]
 
     def _get_json_or_none(self, path: str, params: dict[str, Any]) -> Any:  # noqa: ANN401
         response = self._get(path, params)
@@ -113,6 +113,12 @@ class GitHubPublicCommitsAdapter:
 
 def _owner(event: dict[str, Any]) -> str:
     return str(event["repo"]["name"]).split("/", 1)[0].lower()
+
+
+def _authored_by(raw: dict[str, Any], login: str) -> bool:
+    """A push can carry other people's commits (a synced fork, a merged PR); only the user's own are labels."""
+    author = raw.get("author") or {}
+    return str(author.get("login", "")).lower() == login.lower()
 
 
 def _to_commit(raw: dict[str, Any], repo: str) -> tuple[datetime, PublicCommit]:

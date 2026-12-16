@@ -13,7 +13,7 @@ class StatsContract:
 
     SINCE = date(2025, 12, 17)
     UNTIL = date(2026, 12, 16)
-    EXPECTED = ProfileStats(commits=812, pull_requests=64, public_repos=35)
+    EXPECTED = ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
 
     def port(self) -> ProfileStatsPort:
         raise NotImplementedError
@@ -24,4 +24,4 @@ class StatsContract:
     def test_counts_are_not_negative(self) -> None:
         stats = self.port().stats("BenWolfaardt", self.SINCE, self.UNTIL)
 
-        assert min(stats.commits, stats.pull_requests, stats.public_repos) >= 0
+        assert min(stats.contributions, stats.pull_requests, stats.public_repos) >= 0

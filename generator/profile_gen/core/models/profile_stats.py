@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class ProfileStats:
-    commits: int
+    contributions: int
     """Commit contributions in the last year."""
     pull_requests: int
     """Pull request contributions in the last year."""

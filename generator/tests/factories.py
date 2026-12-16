@@ -12,7 +12,7 @@ from tests.fakes import FakeClock, FakeContributions, FakeRecentCommits, FakeSta
 
 TODAY = date(2026, 12, 16)
 CONFIG = Path(__file__).resolve().parents[1] / "configs" / "profile.yaml"
-STATS = ProfileStats(commits=812, pull_requests=64, public_repos=35)
+STATS = ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
 
 
 def make_view(*, labelled: bool = True, head_count: int = 7) -> ChainView:
@@ -29,6 +29,9 @@ def make_view(*, labelled: bool = True, head_count: int = 7) -> ChainView:
     else:
         commits.fail_with = "rate limited"
     service = BuildProfileService(
-        contributions=contributions, commits=commits, stats=FakeStats(STATS), clock=FakeClock(TODAY)
+        contributions=contributions,
+        commits=commits,
+        stats=FakeStats(STATS),
+        clock=FakeClock(TODAY + timedelta(days=1)),
     )
     return service.run(BuildProfileRequest(login="BenWolfaardt", since=since)).view

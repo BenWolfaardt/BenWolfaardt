@@ -31,7 +31,7 @@ _STATS_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
-      totalCommitContributions
+      contributionCalendar { totalContributions }
       totalPullRequestContributions
     }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
@@ -77,7 +77,7 @@ class GitHubGraphqlAdapter:
         user = self._query(_STATS_QUERY, login, since, until)
         collection = user["contributionsCollection"]
         return ProfileStats(
-            commits=collection["totalCommitContributions"],
+            contributions=collection["contributionCalendar"]["totalContributions"],
             pull_requests=collection["totalPullRequestContributions"],
             public_repos=user["repositories"]["totalCount"],
         )

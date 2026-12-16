@@ -15,14 +15,17 @@ TODAY = date(2026, 12, 16)
 SINCE = TODAY - timedelta(days=60)
 
 
-STATS = ProfileStats(commits=812, pull_requests=64, public_repos=35)
+STATS = ProfileStats(contributions=4292, pull_requests=64, public_repos=35)
 
 
 def _service(
     contributions: FakeContributions, commits: FakeRecentCommits, stats: FakeStats | None = None
 ) -> BuildProfileService:
     return BuildProfileService(
-        contributions=contributions, commits=commits, stats=stats or FakeStats(STATS), clock=FakeClock(TODAY)
+        contributions=contributions,
+        commits=commits,
+        stats=stats or FakeStats(STATS),
+        clock=FakeClock(TODAY + timedelta(days=1)),
     )
 
 
@@ -33,7 +36,7 @@ def _active_contributions() -> FakeContributions:
     return fake
 
 
-def test_reads_the_calendar_from_since_to_today() -> None:
+def test_reads_the_calendar_up_to_the_last_complete_day() -> None:
     contributions = _active_contributions()
 
     _service(contributions, FakeRecentCommits()).run(BuildProfileRequest(login="BenWolfaardt", since=SINCE))
@@ -89,7 +92,7 @@ def test_unavailable_contributions_fail_the_run() -> None:
         )
 
 
-def test_stats_cover_the_last_year_ending_today() -> None:
+def test_stats_cover_the_last_year_ending_on_the_last_complete_day() -> None:
     stats = FakeStats(STATS)
 
     result = _service(_active_contributions(), FakeRecentCommits(), stats).run(

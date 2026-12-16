@@ -156,7 +156,7 @@ class TestStack:
             assert row.value in svg
         for name in content.stack.languages:
             assert f">{name}<" in svg
-        for number in (">812<", ">64<", ">35<"):
+        for number in (">4292<", ">64<", ">35<"):
             assert number in svg
 
     def test_a_key_too_long_for_its_column_fails_loudly(

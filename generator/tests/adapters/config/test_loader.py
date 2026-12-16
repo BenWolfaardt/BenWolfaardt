@@ -93,6 +93,10 @@ def test_a_missing_file_is_refused(tmp_path: Path) -> None:
     ("old", "new"),
     [
         ("  languages: [Go]", "  languages: []"),
+        (
+            "    - { key: stack, value: Go }",
+            "    - { key: a, value: Go }\n    - { key: b, value: Go }\n    - { key: c, value: Go }",
+        ),
         ("    - { key: stack, value: Go }", "    []"),
         ('  - { company: Kima, role: Engineering Lead, years: "2024-26" }', "  []"),
     ],

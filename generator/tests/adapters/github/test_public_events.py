@@ -29,7 +29,7 @@ def _push(repo: str, *, before: str = PARENT, head: str = HEAD) -> dict[str, Any
 
 
 def _single_commit(sha: str, day: str, message: str) -> dict[str, Any]:
-    return {"sha": sha, "commit": {"author": {"date": day}, "message": message}}
+    return {"sha": sha, "author": {"login": LOGIN}, "commit": {"author": {"date": day}, "message": message}}
 
 
 class FakeGitHub:
@@ -251,3 +251,18 @@ def test_control_characters_never_reach_the_subject(message: str) -> None:
     commits = github.adapter().recent(LOGIN, 10)
 
     assert [c.subject for c in commits] == ["fix thing"]
+
+
+def test_commits_by_other_authors_in_a_push_are_not_labels() -> None:
+    github = FakeGitHub([_push("BenWolfaardt/gasometer")])
+    theirs = {
+        **_single_commit("2" * 40, "2026-01-05T00:00:00Z", "Theirs"),
+        "author": {"login": "someone-else"},
+    }
+    unlinked = {**_single_commit("3" * 40, "2026-01-05T00:00:00Z", "Unlinked"), "author": None}
+    mine = _single_commit("1" * 40, "2026-01-01T00:00:00Z", "Mine")
+    github.compare = {"commits": [theirs, unlinked, mine]}
+
+    commits = github.adapter().recent(LOGIN, 10)
+
+    assert [c.subject for c in commits] == ["Mine"]

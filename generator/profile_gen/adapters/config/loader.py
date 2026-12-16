@@ -40,7 +40,7 @@ class _StackRow(_Strict):
 
 
 class _Stack(_Strict):
-    rows: tuple[_StackRow, ...] = Field(min_length=1)
+    rows: tuple[_StackRow, ...] = Field(min_length=1, max_length=2)  # the panel has room for two
     languages: tuple[StrictStr, ...] = Field(min_length=1)
 
 

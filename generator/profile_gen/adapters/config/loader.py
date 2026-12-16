@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from pydantic import BaseModel, ConfigDict, PositiveInt, StrictStr, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, PositiveInt, StrictStr, ValidationError
 
 from profile_gen.core.exceptions import ConfigError
 from profile_gen.core.models.profile_content import (
@@ -40,8 +40,8 @@ class _StackRow(_Strict):
 
 
 class _Stack(_Strict):
-    rows: tuple[_StackRow, ...]
-    languages: tuple[StrictStr, ...]
+    rows: tuple[_StackRow, ...] = Field(min_length=1)
+    languages: tuple[StrictStr, ...] = Field(min_length=1)
 
 
 class _CareerBlock(_Strict):
@@ -66,7 +66,7 @@ class _Content(_Strict):
     since: date
     identity: _Identity
     stack: _Stack
-    career: tuple[_CareerBlock, ...]
+    career: tuple[_CareerBlock, ...] = Field(min_length=1)
     next_block: _NextBlock
 
 

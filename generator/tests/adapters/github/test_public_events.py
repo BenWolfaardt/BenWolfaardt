@@ -92,11 +92,16 @@ def test_the_day_is_the_utc_day_of_the_author_date() -> None:
 
 def test_commits_come_newest_first_across_pushes() -> None:
     github = FakeGitHub([_push("BenWolfaardt/gasometer"), _push("BenWolfaardt/cwb", head="d" * 40)])
-    github.compare = {"commits": [_single_commit("1" * 40, "2026-01-01T00:00:00Z", "Older")]}
+    github.compare = {
+        "commits": [
+            _single_commit("1" * 40, "2026-01-01T00:00:00Z", "Older"),
+            _single_commit("2" * 40, "2026-01-05T00:00:00Z", "Newer"),
+        ]
+    }
 
     commits = github.adapter().recent(LOGIN, 10)
 
-    assert [c.day for c in commits] == sorted((c.day for c in commits), reverse=True)
+    assert [c.subject for c in commits] == ["Newer", "Newer", "Older", "Older"]
 
 
 def test_limit_caps_the_result() -> None:
@@ -236,3 +241,13 @@ def test_close_leaves_an_injected_client_open_and_closes_an_owned_one() -> None:
     inner = owned._client
     owned.close()
     assert inner.is_closed
+
+
+@pytest.mark.parametrize("message", ["fix\x1bthing", "fix\x08thing", "fix\x00thing"])
+def test_control_characters_never_reach_the_subject(message: str) -> None:
+    github = FakeGitHub([_push("BenWolfaardt/gasometer")])
+    github.compare = {"commits": [_single_commit("1" * 40, "2026-01-01T00:00:00Z", message)]}
+
+    commits = github.adapter().recent(LOGIN, 10)
+
+    assert [c.subject for c in commits] == ["fix thing"]

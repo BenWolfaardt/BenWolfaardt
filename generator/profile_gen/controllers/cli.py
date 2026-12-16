@@ -36,7 +36,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         logger.error("%s", exc)  # noqa: TRY400 - the message is the whole story, a traceback adds nothing
         return _EXIT_FAILED
     except Exception as exc:
-        logger.error("unexpected %s: %s", type(exc).__name__, exc)  # noqa: TRY400
+        logger.exception("unexpected %s: %s", type(exc).__name__, exc)  # noqa: TRY401
         return _EXIT_FAILED
     else:
         return code

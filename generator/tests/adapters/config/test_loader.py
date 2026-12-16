@@ -87,3 +87,20 @@ def test_malformed_yaml_is_refused(tmp_path: Path) -> None:
 def test_a_missing_file_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ConfigError, match=r"nope\.yaml"):
         load_content(tmp_path / "nope.yaml")
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("  languages: [Go]", "  languages: []"),
+        ("    - { key: stack, value: Go }", "    []"),
+        ('  - { company: Kima, role: Engineering Lead, years: "2024-26" }', "  []"),
+    ],
+)
+def test_empty_collections_are_a_config_error_not_a_crash_in_the_renderer(
+    tmp_path: Path, old: str, new: str
+) -> None:
+    assert old in VALID
+
+    with pytest.raises(ConfigError):
+        load_content(_write(tmp_path, VALID.replace(old, new)))

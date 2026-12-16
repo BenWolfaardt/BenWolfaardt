@@ -57,6 +57,47 @@ def test_a_range_over_a_year_is_read_in_windows_of_at_most_a_year() -> None:
         assert span <= timedelta(days=364)
 
 
+@pytest.mark.parametrize(
+    ("span_days", "expected"),
+    [
+        (365, [(date(2024, 1, 1), date(2024, 12, 30))]),
+        (366, [(date(2024, 1, 1), date(2024, 12, 30)), (date(2024, 12, 31), date(2024, 12, 31))]),
+        (730, [(date(2024, 1, 1), date(2024, 12, 30)), (date(2024, 12, 31), date(2025, 12, 30))]),
+        (
+            731,
+            [
+                (date(2024, 1, 1), date(2024, 12, 30)),
+                (date(2024, 12, 31), date(2025, 12, 30)),
+                (date(2025, 12, 31), date(2025, 12, 31)),
+            ],
+        ),
+    ],
+)
+def test_window_boundaries_are_exact(span_days: int, expected: list[tuple[date, date]]) -> None:
+    seen: list[httpx.Request] = []
+    adapter = GitHubGraphqlAdapter(TOKEN, client=client_for(_calendar_handler({}, seen)))
+    since = date(2024, 1, 1)
+
+    adapter.days("BenWolfaardt", since, since + timedelta(days=span_days - 1))
+
+    asked = [
+        (date.fromisoformat(v["from"][:10]), date.fromisoformat(v["to"][:10]))
+        for v in map(graphql_variables, seen)
+    ]
+    assert asked == expected
+
+
+def test_the_window_covers_the_whole_of_its_first_and_last_day() -> None:
+    seen: list[httpx.Request] = []
+    adapter = GitHubGraphqlAdapter(TOKEN, client=client_for(_calendar_handler({}, seen)))
+
+    adapter.days("BenWolfaardt", date(2026, 1, 1), date(2026, 1, 10))
+
+    variables = graphql_variables(seen[0])
+    assert variables["from"] == "2026-01-01T00:00:00+00:00"
+    assert variables["to"] == "2026-01-10T23:59:59+00:00"
+
+
 def test_windows_tile_the_range_without_gaps_or_overlap() -> None:
     since = date(2024, 1, 1)
     counts = {since + timedelta(days=i): 1 for i in range(800)}

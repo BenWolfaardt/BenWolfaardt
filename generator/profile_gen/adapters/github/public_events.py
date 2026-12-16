@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from datetime import UTC, datetime
 from typing import Any
 
@@ -18,6 +20,7 @@ _SUBJECT_MAX = 48
 _NO_PARENT = "0" * 40
 # A push whose refs were deleted or force-pushed away cannot be compared; that is expected, not a failure.
 _GONE = (httpx.codes.NOT_FOUND, httpx.codes.UNPROCESSABLE_ENTITY)
+_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 
 
 class GitHubPublicCommitsAdapter:
@@ -119,7 +122,8 @@ def _to_commit(raw: dict[str, Any], repo: str) -> tuple[datetime, PublicCommit]:
 
 
 def _subject(message: str) -> str:
-    first_line = message.splitlines()[0] if message else ""
+    """First line, without control characters: one of them makes the SVG ill-formed and fails the daily run."""
+    first_line = _CONTROL.sub(" ", message.splitlines()[0]) if message else ""
     if len(first_line) <= _SUBJECT_MAX:
         return first_line
     return first_line[: _SUBJECT_MAX - 1] + "…"

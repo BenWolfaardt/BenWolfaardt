@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from itertools import pairwise
 
+import pytest
+
 from profile_gen.core.interactors.build_year_strip import build_year_strip
 from tests.core.builders import make_days
 
@@ -38,3 +40,21 @@ def test_days_before_the_data_start_count_as_zero() -> None:
 
     assert weeks[0].total == 0
     assert weeks[-1].total > 0
+
+
+@pytest.mark.parametrize(
+    ("today", "week_start"),
+    [
+        (date(2026, 12, 13), date(2026, 12, 13)),
+        (date(2026, 12, 19), date(2026, 12, 13)),
+        (date(2026, 12, 20), date(2026, 12, 20)),
+    ],
+    ids=["sunday", "saturday", "next-sunday"],
+)
+def test_the_current_week_starts_on_the_sunday_on_or_before_today(today: date, week_start: date) -> None:
+    days = make_days(today - timedelta(days=400), [0] * 400 + [1])
+
+    weeks = build_year_strip(days)
+
+    assert weeks[-1].week_start == week_start
+    assert weeks[-1].total == 1

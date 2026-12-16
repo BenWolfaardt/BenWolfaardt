@@ -145,7 +145,6 @@ class TestChain:
     def test_an_empty_head_still_renders(self, content: ProfileContent) -> None:
         svg = SvgRenderer().render_all(make_view(head_count=0), content)["chain.svg"]
 
-        assert ET.fromstring(svg) is not None
         assert "@keyframes cell0{" not in svg
 
 

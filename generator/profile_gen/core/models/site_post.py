@@ -14,4 +14,4 @@ class SitePost:
     url: str
     """Absolute, without a query string."""
     modified: date
-    """The page's last modification in the sitemap. The site publishes no separate publish date."""
+    """When the page went up, or its sitemap edit date where no publish date is known."""

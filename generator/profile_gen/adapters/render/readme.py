@@ -6,7 +6,7 @@ import math
 
 from html import escape
 
-from profile_gen.adapters.render.panels import LINK_INSET, RECENT_BODY_W, WIDTH
+from profile_gen.adapters.render.panels import BANNER_W, LINK_INSET, RECENT_BODY_W, WIDTH
 from profile_gen.core.exceptions import RenderError
 from profile_gen.core.models.site_post import SitePost
 
@@ -14,10 +14,11 @@ from profile_gen.core.models.site_post import SitePost
 START_MARKER = "<!-- recent:start -->"
 END_MARKER = "<!-- recent:end -->"
 UTM = "utm_source=github-readme"
+SITE_URL = "https://benwolfaardt.com"
 
 
 def recent_block(posts: tuple[SitePost, ...]) -> str:
-    """The tiles on one line, because whitespace between inline images becomes a visible gap."""
+    """The banner, then the tiles on one line, because whitespace between inline images becomes a visible gap."""
     tiles = []
     for i, post in enumerate(posts):
         drawn = RECENT_BODY_W[i] + (0 if i == 0 else LINK_INSET)
@@ -27,7 +28,11 @@ def recent_block(posts: tuple[SitePost, ...]) -> str:
         tiles.append(
             f'<a href="{href}"><img src="assets/recent-{i + 1}.svg" alt="{alt}" width="{percent}%"></a>'
         )
-    return "".join(tiles)
+    banner = (
+        f'<a href="{SITE_URL}/?{UTM}"><img src="assets/recent-head.svg" alt="Latest from my website" '
+        f'width="{math.floor(BANNER_W / WIDTH * 1000) / 10}%"></a>'
+    )
+    return f"{banner}\n\n{''.join(tiles)}"
 
 
 def splice_recent(readme: str, block: str) -> str:

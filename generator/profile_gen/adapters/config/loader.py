@@ -79,6 +79,7 @@ class _Content(_Strict):
     career: tuple[_CareerBlock, ...] = Field(min_length=1)
     career_next: _CareerNext
     next_block: _NextBlock
+    site_published: dict[str, date] = Field(default_factory=dict)
 
 
 def load_content(path: Path) -> ProfileContent:
@@ -122,4 +123,5 @@ def _to_core(schema: _Content) -> ProfileContent:
                 for x in schema.next_block.links
             ),
         ),
+        site_published=schema.site_published,
     )

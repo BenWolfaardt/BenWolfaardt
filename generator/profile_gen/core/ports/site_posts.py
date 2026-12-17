@@ -11,7 +11,7 @@ class SitePostsPort(Protocol):
     """Reads what the website lists.
 
     Guarantees: only project, blog and talk pages, each with a non-empty title and an absolute URL.
-    Ordering: most recently modified first.
+    Ordering: most recently published first.
     Concurrency: not thread-safe.
     """
 

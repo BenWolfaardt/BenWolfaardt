@@ -32,10 +32,10 @@ class TestRecentBlock:
         assert 'src="assets/recent-3.svg"' in block
 
     def test_the_tiles_sit_on_one_line_with_nothing_between_them(self) -> None:
-        block = recent_block(make_posts())
+        tiles = recent_block(make_posts()).split("\n\n")[1]
 
-        assert "\n" not in block
-        assert "</a><a " in block
+        assert "\n" not in tiles
+        assert "</a><a " in tiles
 
     def test_a_title_with_quotes_cannot_break_out_of_the_alt_text(self) -> None:
         post = make_posts()[0]
@@ -47,8 +47,8 @@ class TestRecentBlock:
 
     def test_the_percent_widths_match_the_drawn_widths_and_fit_the_column(self) -> None:
         theme = Theme()
-        drawn = [p.width for p in recent_panels(make_posts(), theme)]
-        percents = [_percent(tag) for tag in recent_block(make_posts()).split("</a>")[:-1]]
+        drawn = [p.width for p in recent_panels(make_posts(), theme)[1:]]
+        percents = [_percent(tag) for tag in recent_block(make_posts()).split("\n\n")[1].split("</a>")[:-1]]
 
         assert sum(percents) <= 100
         assert all(abs(pc - w / WIDTH * 100) < 0.1 for pc, w in zip(percents, drawn, strict=True))
@@ -86,3 +86,11 @@ def test_the_committed_readme_row_matches_the_drawn_tile_widths(content: Profile
     ]
     assert sum(_percent(t) for t in tags) <= 100
     assert all(abs(_percent(t) - w / WIDTH * 100) < 0.1 for t, w in zip(tags, drawn, strict=True))
+
+
+def test_the_banner_is_its_own_paragraph_above_the_tiles_and_links_to_the_site() -> None:
+    banner, tiles = recent_block(make_posts()).split("\n\n")
+
+    assert 'href="https://benwolfaardt.com/?utm_source=github-readme"' in banner
+    assert "assets/recent-head.svg" in banner
+    assert "recent-head" not in tiles

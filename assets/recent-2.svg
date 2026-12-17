@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="297" height="84" viewBox="0 0 297 84" role="img" aria-labelledby="t d">
-<title id="t">Web3 Development Panel</title>
-<desc id="d">Latest talk: Web3 Development Panel</desc>
+<title id="t">Wallet passphrase recovery</title>
+<desc id="d">Latest project: Wallet passphrase recovery</desc>
 <style>
 text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
 .s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
@@ -10,8 +10,8 @@ text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono
 <g clip-path="url(#panel)">
 <rect x="12" y="8" width="285" height="76" fill="#09131f"/>
 <rect x="12.5" y="8.5" width="284" height="75" rx="13.5" fill="#0e1c2d" stroke="#1c3048"/>
-<svg x="30" y="26" width="14" height="14" viewBox="0 0 256 256"><path d="M168,16A72.07,72.07,0,0,0,96,88a73.29,73.29,0,0,0,.63,9.42L27.12,192.22A15.93,15.93,0,0,0,28.71,213L43,227.29a15.93,15.93,0,0,0,20.78,1.59l94.81-69.53A73.29,73.29,0,0,0,168,160a72,72,0,1,0,0-144Zm56,72a55.72,55.72,0,0,1-11.16,33.52L134.49,43.16A56,56,0,0,1,224,88ZM54.32,216,40,201.68,102.14,117A72.37,72.37,0,0,0,139,153.86ZM112,88a55.67,55.67,0,0,1,11.16-33.51l78.34,78.34A56,56,0,0,1,112,88Zm-2.35,58.34a8,8,0,0,1,0,11.31l-8,8a8,8,0,1,1-11.31-11.31l8-8A8,8,0,0,1,109.67,146.33Z" fill="#9172fe"/></svg>
-<text x="50" y="35" font-size="11" letter-spacing="1" fill="#9172fe">TALK</text>
-<text class="s" x="30" y="61" font-size="14" font-weight="600" fill="#e8eef5">Web3 Development Panel</text>
+<svg x="30" y="26" width="14" height="14" viewBox="0 0 256 256"><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z" fill="#6cb4ee"/></svg>
+<text x="50" y="35" font-size="11" letter-spacing="1" fill="#6cb4ee">PROJECT</text>
+<text class="s" x="30" y="61" font-size="14" font-weight="600" fill="#e8eef5">Wallet passphrase recovery</text>
 </g>
 </svg>

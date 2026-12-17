@@ -21,7 +21,16 @@ from tests.factories import make_posts, make_view
 
 LINKS = ("link-mail.svg", "link-linkedin.svg", "link-site.svg")
 RECENT = ("recent-1.svg", "recent-2.svg", "recent-3.svg")
-PANELS = ["header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg", *LINKS, *RECENT]
+PANELS = [
+    "header.svg",
+    "chain.svg",
+    "stack.svg",
+    "career.svg",
+    "next.svg",
+    *LINKS,
+    *RECENT,
+    "recent-head.svg",
+]
 
 
 @pytest.fixture
@@ -373,3 +382,8 @@ class TestCellCount:
     )
     def test_scales_to_the_busiest_block_and_rounds_up(self, count: int, busiest: int, expected: int) -> None:
         assert cell_count(count, busiest) == expected
+
+
+def test_the_recent_banner_names_the_row(svgs: dict[str, str]) -> None:
+    assert ">latest from the site<" in svgs["recent-head.svg"]
+    assert ET.fromstring(svgs["recent-head.svg"]).get("height") == "44"

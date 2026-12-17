@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from datetime import date
 
 import httpx
@@ -13,8 +14,11 @@ from tests.adapters.site.site_fakes import LLMS, SITEMAP, site_handler
 from tests.core.ports.site_posts_contract import SitePostsContract
 
 
-def _adapter(handler=None) -> SitemapPostsAdapter:  # noqa: ANN001
-    return SitemapPostsAdapter(client=client_for(handler or site_handler()))
+def _adapter(
+    handler: Callable[[httpx.Request], httpx.Response] | None = None,
+    published: Mapping[str, date] | None = None,
+) -> SitemapPostsAdapter:
+    return SitemapPostsAdapter(published=published, client=client_for(handler or site_handler()))
 
 
 class TestSitemapPostsAdapter(SitePostsContract):
@@ -31,6 +35,21 @@ class TestSitemapPostsAdapter(SitePostsContract):
             ("blog", date(2026, 11, 13)),
             ("project", date(2026, 7, 16)),
         ]
+
+    def test_a_known_publish_date_beats_the_edit_date_so_edits_do_not_reorder(self) -> None:
+        published = {
+            "how-north-korea-tried-to-hack-me": date(2026, 5, 22),
+            "eeg-deep-learning": date(2026, 7, 15),
+        }
+
+        posts = _adapter(published=published).latest(10)
+
+        assert [p.url.rsplit("/", 1)[-1] for p in posts][:3] == [
+            "web3-development-panel",
+            "avalanche-c-chain-fees",
+            "interactive-zkp",
+        ]
+        assert posts[0].modified == date(2026, 12, 12)  # not listed, so its sitemap date stands
 
     def test_titles_come_from_llms_txt_and_fall_back_to_the_slug(self) -> None:
         posts = {p.url.rsplit("/", 1)[-1]: p.title for p in _adapter().latest(10)}

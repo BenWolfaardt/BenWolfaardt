@@ -45,7 +45,9 @@ def wired(monkeypatch: pytest.MonkeyPatch) -> None:
         lambda token: GitHubPublicCommitsAdapter(token, client=client_for(_github)),
     )
     monkeypatch.setattr(
-        cli, "SitemapPostsAdapter", lambda: SitemapPostsAdapter(client=client_for(site_handler()))
+        cli,
+        "SitemapPostsAdapter",
+        lambda published: SitemapPostsAdapter(published=published, client=client_for(site_handler())),
     )
     monkeypatch.chdir(Path(__file__).parent)  # no stray .env
 
@@ -78,14 +80,12 @@ def test_generate_writes_the_panels_link_tiles_and_recent_tiles(
         "recent-1.svg",
         "recent-2.svg",
         "recent-3.svg",
+        "recent-head.svg",
         "stack.svg",
     ]
     block = readme.read_text()
-    assert (
-        'href="https://benwolfaardt.com/talk/how-north-korea-tried-to-hack-me?utm_source=github-readme"'
-        in block
-    )
-    assert block.count("assets/recent-") == 3
+    assert 'href="https://benwolfaardt.com/blog/avalanche-c-chain-fees?utm_source=github-readme"' in block
+    assert block.count("assets/recent-") == 4
 
 
 def test_an_unreadable_site_keeps_the_previous_recent_tiles(
@@ -100,7 +100,9 @@ def test_an_unreadable_site_keeps_the_previous_recent_tiles(
     monkeypatch.setattr(
         cli,
         "SitemapPostsAdapter",
-        lambda: SitemapPostsAdapter(client=client_for(lambda _: httpx.Response(503))),
+        lambda published: SitemapPostsAdapter(
+            published=published, client=client_for(lambda _: httpx.Response(503))
+        ),
     )
 
     code = _generate(tmp_path, readme)

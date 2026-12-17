@@ -74,7 +74,7 @@ def _generate(args: argparse.Namespace) -> int:
     with (
         closing(GitHubGraphqlAdapter(token)) as graphql,
         closing(GitHubPublicCommitsAdapter(token)) as commits,
-        closing(SitemapPostsAdapter()) as site,
+        closing(SitemapPostsAdapter(published=content.site_published)) as site,
     ):
         service = BuildProfileService(
             contributions=graphql, commits=commits, stats=graphql, site=site, clock=SystemClock()

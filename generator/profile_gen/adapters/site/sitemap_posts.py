@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 
+from collections.abc import Mapping
 from datetime import date
 from urllib.parse import urlparse
 
@@ -27,7 +28,14 @@ _TITLE_LINE = re.compile(r"^- \[(?P<title>[^\]]+)\]\((?P<url>[^)\s]+)\)", re.MUL
 class SitemapPostsAdapter:
     """Implements `SitePostsPort`."""
 
-    def __init__(self, *, client: httpx.Client | None = None, site_url: str = SITE_URL) -> None:
+    def __init__(
+        self,
+        *,
+        published: Mapping[str, date] | None = None,
+        client: httpx.Client | None = None,
+        site_url: str = SITE_URL,
+    ) -> None:
+        self._published = published or {}
         self._site_url = site_url.rstrip("/")
         self._owns_client = client is None
         self._client = client if client is not None else httpx.Client(timeout=30.0)
@@ -41,7 +49,12 @@ class SitemapPostsAdapter:
         pages = _pages(self._get("/sitemap.xml"))
         titles = {m["url"]: m["title"] for m in _TITLE_LINE.finditer(self._get("/llms.txt"))}
         posts = [
-            SitePost(kind=kind, title=titles.get(url, _title_from(url)), url=url, modified=modified)
+            SitePost(
+                kind=kind,
+                title=titles.get(url, _title_from(url)),
+                url=url,
+                modified=self._published.get(_slug(url), modified),
+            )
             for url, modified in pages
             if (kind := _kind(url)) is not None
         ]
@@ -78,5 +91,9 @@ def _kind(url: str) -> str | None:
     return segments[0] if len(segments) == 2 and segments[0] in _KINDS and segments[1] else None
 
 
+def _slug(url: str) -> str:
+    return urlparse(url).path.rsplit("/", 1)[-1]
+
+
 def _title_from(url: str) -> str:
-    return urlparse(url).path.rsplit("/", 1)[-1].replace("-", " ").capitalize()
+    return _slug(url).replace("-", " ").capitalize()

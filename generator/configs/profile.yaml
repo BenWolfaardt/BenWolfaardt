@@ -31,4 +31,17 @@ next_block:
   links:
     - { name: mail, label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com?subject=Found%20you%20on%20GitHub&body=Dags%C3%AA%20Ben,%0A%0A%0A", icon: envelope-simple, tone: accent }
     - { name: linkedin, label: in/BenWolfaardt, url: "https://linkedin.com/in/BenWolfaardt", icon: linkedin-logo, tone: primary }
-    - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com/?utm_source=github-readme", icon: arrow-up-right, tone: primary }
+    - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com/?utm_source=github-readme", icon: globe, tone: primary }
+
+# The sitemap only knows when a page was last edited, so touching an old page would bring it back to the
+# top of the recent row. These are the dates the pages first went up (talks: the event). Pages not listed
+# here use their sitemap date, which for a new page is its first publish.
+site_published:
+  interactive-zkp: 2026-07-15
+  eeg-deep-learning: 2026-07-15
+  wallet-passphrase-recovery: 2026-10-06
+  node-extraction-rig: 2026-10-06
+  avalanche-c-chain-fees: 2026-11-13
+  tinkering-as-a-superpower: 2026-03-08
+  how-north-korea-tried-to-hack-me: 2026-05-22
+  web3-development-panel: 2024-09-27

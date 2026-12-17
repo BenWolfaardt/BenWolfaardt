@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 
@@ -72,3 +73,5 @@ class ProfileContent:
     career: tuple[CareerBlock, ...]
     career_next: CareerNext
     next_block: NextBlock
+    site_published: Mapping[str, date]
+    """Publish date by page slug. The sitemap only has edit dates, which reorder old pages when touched."""

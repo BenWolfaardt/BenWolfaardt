@@ -7,9 +7,9 @@ text{font-family:{{ t.font|safe }};white-space:pre}
 {% block css %}{% endblock %}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
-<defs><clipPath id="panel"><rect x="{{ inset }}" width="{{ width - inset }}" height="{{ height }}" rx="{{ t.radius }}"/></clipPath></defs>
+<defs><clipPath id="panel"><rect x="{{ inset }}" y="{{ gap_top }}" width="{{ width - inset }}" height="{{ height - gap_top }}" rx="{{ t.radius }}"/></clipPath></defs>
 <g clip-path="url(#panel)">
-<rect x="{{ inset }}" width="{{ width - inset }}" height="{{ height }}" fill="{% block bg %}{{ t.background }}{% endblock %}"/>
+<rect x="{{ inset }}" y="{{ gap_top }}" width="{{ width - inset }}" height="{{ height - gap_top }}" fill="{% block bg %}{{ t.background }}{% endblock %}"/>
 {% block body %}{% endblock %}
 </g>
 </svg>

@@ -16,15 +16,17 @@ from profile_gen.core.interactors.check_assets import MAX_SVG_BYTES, find_svg_pr
 from profile_gen.core.models.chain_view import ChainView
 from profile_gen.core.models.profile_content import ProfileContent, Stack, StackRow
 from profile_gen.core.models.theme import Theme
-from tests.factories import make_view
+from tests.factories import make_posts, make_view
 
 
-PANELS = ["header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg", "link-site.svg", "link-mail.svg"]
+LINKS = ("link-mail.svg", "link-linkedin.svg", "link-site.svg")
+RECENT = ("recent-1.svg", "recent-2.svg", "recent-3.svg")
+PANELS = ["header.svg", "chain.svg", "stack.svg", "career.svg", "next.svg", *LINKS, *RECENT]
 
 
 @pytest.fixture
 def svgs(view: ChainView, content: ProfileContent) -> dict[str, str]:
-    return SvgRenderer().render_all(view, content)
+    return SvgRenderer().render_all(view, content, make_posts())
 
 
 def test_every_panel_and_link_tile_is_rendered(svgs: dict[str, str]) -> None:
@@ -43,14 +45,18 @@ def test_full_panels_are_880_wide(svgs: dict[str, str]) -> None:
 
 
 def test_the_next_row_adds_up_to_one_panel_width(svgs: dict[str, str]) -> None:
-    widths = [
-        int(ET.fromstring(svgs[n]).get("width") or 0) for n in ("next.svg", "link-site.svg", "link-mail.svg")
-    ]
+    row = ("next.svg", *LINKS)
+    widths = [int(ET.fromstring(svgs[n]).get("width") or 0) for n in row]
 
     assert sum(widths) == 880
-    assert {
-        int(ET.fromstring(svgs[n]).get("height") or 0) for n in ("next.svg", "link-site.svg", "link-mail.svg")
-    } == {HEIGHTS["next"]}
+    assert {int(ET.fromstring(svgs[n]).get("height") or 0) for n in row} == {HEIGHTS["next"]}
+
+
+def test_the_recent_row_fits_one_panel_width(svgs: dict[str, str]) -> None:
+    widths = [int(ET.fromstring(svgs[n]).get("width") or 0) for n in RECENT]
+
+    assert 870 <= sum(widths) <= 880
+    assert {int(ET.fromstring(svgs[n]).get("height") or 0) for n in RECENT} == {HEIGHTS["recent"]}
 
 
 def test_the_page_fits_roughly_one_screen(svgs: dict[str, str]) -> None:
@@ -188,10 +194,10 @@ class TestChain:
         assert "days · streak" in svg
         assert "· longest" in svg
 
-    def test_the_year_strip_has_53_bars_and_one_is_current(self, svgs: dict[str, str]) -> None:
+    def test_the_year_strip_has_60_daily_bars_and_one_is_current(self, svgs: dict[str, str]) -> None:
         bars = re.findall(r'<rect class="(?:a barnow )?bar"[^>]*fill-opacity="([^"]+)"', svgs["chain.svg"])
 
-        assert len(bars) == 53
+        assert len(bars) == 60
         assert bars.count("1") == 1
 
     def test_the_year_strip_shifts_by_one_bar_with_a_new_pink_bar_entering(
@@ -293,11 +299,34 @@ class TestNext:
 
         assert ">benwolfaardt.com<" in svgs["link-site.svg"]
         assert theme.primary in svgs["link-site.svg"]
+        assert ">in/BenWolfaardt<" in svgs["link-linkedin.svg"]
         assert ">dm@benwolfaardt.com<" in svgs["link-mail.svg"]
         assert theme.accent in svgs["link-mail.svg"]
 
     def test_a_tile_keeps_a_transparent_gap_on_its_left(self, svgs: dict[str, str]) -> None:
-        assert '<rect x="12" width="212"' in svgs["link-site.svg"]
+        assert '<rect x="12" y="0" width="192"' in svgs["link-site.svg"]
+
+    def test_the_ask_is_split_over_two_lines_to_fit_the_narrow_card(self, svgs: dict[str, str]) -> None:
+        assert ">Ask me whatever<" in svgs["next.svg"]
+        assert ">you&#39;re curious about.<" in svgs["next.svg"]
+
+
+class TestRecent:
+    def test_each_tile_shows_its_kind_and_title(self, svgs: dict[str, str]) -> None:
+        assert ">TALK<" in svgs["recent-1.svg"]
+        assert ">How North Korea Tried to Hack Me<" in svgs["recent-1.svg"]
+        assert ">PROJECT<" in svgs["recent-2.svg"]
+        assert ">BLOG<" in svgs["recent-3.svg"]
+
+    def test_a_long_title_is_clipped_with_an_ellipsis(self, svgs: dict[str, str]) -> None:
+        assert ">What your wallet gets wrong abou…<" in svgs["recent-3.svg"]
+
+    def test_only_the_first_tile_sits_flush_left(self, svgs: dict[str, str]) -> None:
+        assert '<rect x="0" y="8" width="285"' in svgs["recent-1.svg"]
+        assert '<rect x="12" y="8" width="285"' in svgs["recent-2.svg"]
+
+    def test_no_posts_means_no_tiles(self, view: ChainView, content: ProfileContent) -> None:
+        assert not any(n.startswith("recent-") for n in SvgRenderer().render_all(view, content))
 
 
 class TestHeader:
@@ -317,7 +346,8 @@ class TestHeader:
 
 def test_heights_match_the_declared_budget(svgs: dict[str, str]) -> None:
     for name, height in HEIGHTS.items():
-        assert ET.fromstring(svgs[f"{name}.svg"]).get("height") == str(height)
+        file = "recent-1.svg" if name == "recent" else f"{name}.svg"
+        assert ET.fromstring(svgs[file]).get("height") == str(height)
     assert ET.fromstring(svgs["link-site.svg"]).get("height") == str(HEIGHTS["next"])
 
 

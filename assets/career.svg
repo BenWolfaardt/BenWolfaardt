@@ -16,9 +16,9 @@ text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono
 .conn1{animation-delay:0.9s}
 .conn2{animation-delay:1.5s}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
-<defs><clipPath id="panel"><rect x="0" width="880" height="132" rx="14"/></clipPath></defs>
+<defs><clipPath id="panel"><rect x="0" y="0" width="880" height="132" rx="14"/></clipPath></defs>
 <g clip-path="url(#panel)">
-<rect x="0" width="880" height="132" fill="#09131f"/>
+<rect x="0" y="0" width="880" height="132" fill="#09131f"/>
 <line class="conn conn0" x1="140.2" y1="41.0" x2="240.6" y2="41.0" stroke="#6cb4ee" stroke-opacity=".3"/><rect class="blk blk0" x="84.2" y="18" width="46" height="46" rx="14" fill="#6cb4ee" fill-opacity=".1" stroke="#6cb4ee" stroke-opacity=".45"/>
 <svg x="95.2" y="29.0" width="24" height="24" viewBox="0 0 256 256"><path d="M117.31,134l-72,64a8,8,0,1,1-10.63-12L100,128,34.69,70A8,8,0,1,1,45.32,58l72,64a8,8,0,0,1,0,12ZM216,184H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Z" fill="#6cb4ee"/></svg>
 

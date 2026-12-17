@@ -6,4 +6,8 @@
 
 <img src="assets/career.svg" alt="Career as a chain: Blockchain Developer at Commercio, Blockchain Engineer at Bitpanda, Engineering Lead at Kima, Blockchain Lead at Aeredium, heading toward a Staff or Head of role." width="100%">
 
-<img src="assets/next.svg" alt="Ask me whatever you're curious about." width="49%"><a href="https://benwolfaardt.com"><img src="assets/link-site.svg" alt="My website, benwolfaardt.com" width="25.4%"></a><a href="mailto:dm@benwolfaardt.com"><img src="assets/link-mail.svg" alt="Email me at dm@benwolfaardt.com" width="25.4%"></a>
+<img src="assets/next.svg" alt="Ask me whatever you're curious about." width="30.4%"><a href="mailto:dm@benwolfaardt.com?subject=Found%20you%20on%20GitHub&amp;body=Dags%C3%AA%20Ben,%0A%0A%0A"><img src="assets/link-mail.svg" alt="Email me at dm@benwolfaardt.com" width="23.1%"></a><a href="https://linkedin.com/in/BenWolfaardt"><img src="assets/link-linkedin.svg" alt="My LinkedIn, in/BenWolfaardt" width="23.1%"></a><a href="https://benwolfaardt.com/?utm_source=github-readme"><img src="assets/link-site.svg" alt="My website, benwolfaardt.com" width="23.1%"></a>
+
+<!-- recent:start -->
+<a href="https://benwolfaardt.com/talk/how-north-korea-tried-to-hack-me?utm_source=github-readme"><img src="assets/recent-1.svg" alt="Latest talk: How North Korea Tried to Hack Me" width="32.3%"></a><a href="https://benwolfaardt.com/talk/web3-development-panel?utm_source=github-readme"><img src="assets/recent-2.svg" alt="Latest talk: Web3 Development Panel" width="33.7%"></a><a href="https://benwolfaardt.com/project/eeg-deep-learning?utm_source=github-readme"><img src="assets/recent-3.svg" alt="Latest project: Deep Learning classification of EEG data" width="33.7%"></a>
+<!-- recent:end -->

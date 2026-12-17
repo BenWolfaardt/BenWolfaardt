@@ -25,6 +25,14 @@ class CommitsUnavailable(ProfileError):
         self.reason = reason
 
 
+class SiteUnavailable(ProfileError):
+    """The website's page list could not be read. Callers keep the previous tiles."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(f"site unavailable: {reason}")
+        self.reason = reason
+
+
 class InvalidChainInput(ProfileError):
     """The contribution days cannot form a chain."""
 

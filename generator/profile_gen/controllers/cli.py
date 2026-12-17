@@ -14,9 +14,11 @@ from pathlib import Path
 from profile_gen.adapters.clock import SystemClock
 from profile_gen.adapters.config import load_content, load_settings
 from profile_gen.adapters.github import GitHubGraphqlAdapter, GitHubPublicCommitsAdapter
-from profile_gen.adapters.render import AssetWriter, SvgRenderer
+from profile_gen.adapters.render import AssetWriter, SvgRenderer, recent_block, splice_recent
+from profile_gen.adapters.site import SitemapPostsAdapter
 from profile_gen.core.exceptions import ProfileError
 from profile_gen.core.interactors.check_assets import find_readme_problems, find_svg_problems
+from profile_gen.core.models.site_post import SitePost
 from profile_gen.services import BuildProfileRequest, BuildProfileService
 
 
@@ -55,6 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     generate = sub.add_parser("generate", help="read GitHub and write the SVG panels")
     generate.add_argument("--config", type=Path, default=_GENERATOR_DIR / "configs" / "profile.yaml")
     generate.add_argument("--out", type=Path, default=_REPO_DIR / "assets")
+    generate.add_argument("--readme", type=Path, default=_REPO_DIR / "README.md")
     generate.set_defaults(run=_generate)
 
     check = sub.add_parser("check", help="validate the committed SVGs and the README that embeds them")
@@ -71,15 +74,25 @@ def _generate(args: argparse.Namespace) -> int:
     with (
         closing(GitHubGraphqlAdapter(token)) as graphql,
         closing(GitHubPublicCommitsAdapter(token)) as commits,
+        closing(SitemapPostsAdapter()) as site,
     ):
         service = BuildProfileService(
-            contributions=graphql, commits=commits, stats=graphql, clock=SystemClock()
+            contributions=graphql, commits=commits, stats=graphql, site=site, clock=SystemClock()
         )
         result = service.run(BuildProfileRequest(login=content.login, since=content.since))
-    svgs = SvgRenderer().render_all(result.view, content)
+    svgs = SvgRenderer().render_all(result.view, content, result.posts)
+    if result.posts:
+        _write_recent_block(args.readme, result.posts)
     changed = AssetWriter(args.out).write(svgs)
     logger.info("wrote %d panels, %d changed: %s", len(svgs), len(changed), ", ".join(changed) or "none")
     return _EXIT_OK
+
+
+def _write_recent_block(readme: Path, posts: tuple[SitePost, ...]) -> None:
+    text = readme.read_text(encoding="utf-8")
+    updated = splice_recent(text, recent_block(posts))
+    if updated != text:
+        readme.write_text(updated, encoding="utf-8")
 
 
 def _check(args: argparse.Namespace) -> int:

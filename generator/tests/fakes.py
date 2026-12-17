@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from profile_gen.core.exceptions import CommitsUnavailable, ContributionsUnavailable
+from profile_gen.core.exceptions import CommitsUnavailable, ContributionsUnavailable, SiteUnavailable
 from profile_gen.core.models.contribution_day import ContributionDay
 from profile_gen.core.models.profile_stats import ProfileStats
 from profile_gen.core.models.public_commit import PublicCommit
+from profile_gen.core.models.site_post import SitePost
 
 
 class FakeContributions:
@@ -65,3 +66,17 @@ class FakeStats:
         if self.fail_with is not None:
             raise ContributionsUnavailable(self.fail_with)
         return self._stats
+
+
+class FakeSitePosts:
+    def __init__(self) -> None:
+        self._posts: list[SitePost] = []
+        self.fail_with: str | None = None
+
+    def seed(self, post: SitePost) -> None:
+        self._posts.append(post)
+
+    def latest(self, limit: int) -> list[SitePost]:
+        if self.fail_with is not None:
+            raise SiteUnavailable(self.fail_with)
+        return sorted(self._posts, key=lambda p: p.modified, reverse=True)[:limit]

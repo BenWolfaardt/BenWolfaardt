@@ -9,8 +9,10 @@ import httpx
 import pytest
 
 from profile_gen.adapters.github import GitHubGraphqlAdapter, GitHubPublicCommitsAdapter
+from profile_gen.adapters.site import SitemapPostsAdapter
 from profile_gen.controllers import cli
 from tests.adapters.github.http_fakes import calendar_payload, client_for, fixture, graphql_variables
+from tests.adapters.site.site_fakes import site_handler
 from tests.fakes import FakeClock
 
 
@@ -42,34 +44,88 @@ def wired(monkeypatch: pytest.MonkeyPatch) -> None:
         "GitHubPublicCommitsAdapter",
         lambda token: GitHubPublicCommitsAdapter(token, client=client_for(_github)),
     )
+    monkeypatch.setattr(
+        cli, "SitemapPostsAdapter", lambda: SitemapPostsAdapter(client=client_for(site_handler()))
+    )
     monkeypatch.chdir(Path(__file__).parent)  # no stray .env
 
 
-def test_generate_writes_the_panels_and_link_tiles(
-    wired: None, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+@pytest.fixture
+def readme(tmp_path: Path) -> Path:
+    path = tmp_path / "README.md"
+    path.write_text('<img src="assets/header.svg" alt="h">\n<!-- recent:start -->\n<!-- recent:end -->\n')
+    return path
+
+
+def _generate(tmp_path: Path, readme: Path) -> int:
+    return cli.main(["generate", "--config", str(CONFIG), "--out", str(tmp_path), "--readme", str(readme)])
+
+
+def test_generate_writes_the_panels_link_tiles_and_recent_tiles(
+    wired: None, tmp_path: Path, readme: Path
 ) -> None:
-    code = cli.main(["generate", "--config", str(CONFIG), "--out", str(tmp_path)])
+    code = _generate(tmp_path, readme)
 
     assert code == 0
     assert sorted(p.name for p in tmp_path.glob("*.svg")) == [
         "career.svg",
         "chain.svg",
         "header.svg",
+        "link-linkedin.svg",
         "link-mail.svg",
         "link-site.svg",
         "next.svg",
+        "recent-1.svg",
+        "recent-2.svg",
+        "recent-3.svg",
         "stack.svg",
     ]
+    block = readme.read_text()
+    assert (
+        'href="https://benwolfaardt.com/talk/how-north-korea-tried-to-hack-me?utm_source=github-readme"'
+        in block
+    )
+    assert block.count("assets/recent-") == 3
+
+
+def test_an_unreadable_site_keeps_the_previous_recent_tiles(
+    wired: None,
+    tmp_path: Path,
+    readme: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    _generate(tmp_path, readme)
+    before = readme.read_text()
+    monkeypatch.setattr(
+        cli,
+        "SitemapPostsAdapter",
+        lambda: SitemapPostsAdapter(client=client_for(lambda _: httpx.Response(503))),
+    )
+
+    code = _generate(tmp_path, readme)
+
+    assert code == 0
+    assert "keeping the previous recent-content tiles" in caplog.text
+    assert readme.read_text() == before
+    assert (tmp_path / "recent-1.svg").exists()
+
+
+def test_a_readme_without_the_markers_fails(wired: None, tmp_path: Path) -> None:
+    bare = tmp_path / "README.md"
+    bare.write_text("no markers")
+
+    assert _generate(tmp_path, bare) == 1
 
 
 def test_a_second_generate_changes_nothing(
-    wired: None, tmp_path: Path, caplog: pytest.LogCaptureFixture
+    wired: None, tmp_path: Path, readme: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
     caplog.set_level(logging.INFO)
-    cli.main(["generate", "--config", str(CONFIG), "--out", str(tmp_path)])
+    _generate(tmp_path, readme)
     caplog.clear()
 
-    cli.main(["generate", "--config", str(CONFIG), "--out", str(tmp_path)])
+    _generate(tmp_path, readme)
 
     assert "0 changed: none" in caplog.text
 
@@ -157,7 +213,9 @@ def test_check_fails_on_a_forbidden_svg_and_a_dangling_image(
     assert "assets/gone.svg: no such asset" in err
 
 
-def test_no_arguments_means_generate(wired: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_no_arguments_means_generate(
+    wired: None, tmp_path: Path, readme: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(cli, "_REPO_DIR", tmp_path)
     monkeypatch.setattr(cli, "_GENERATOR_DIR", Path(CONFIG).parents[1])
 

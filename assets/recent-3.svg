@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297" height="84" viewBox="0 0 297 84" role="img" aria-labelledby="t d">
+<title id="t">Deep Learning classification of EEG data</title>
+<desc id="d">Latest project: Deep Learning classification of EEG data</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<defs><clipPath id="panel"><rect x="12" y="8" width="285" height="76" rx="14"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="12" y="8" width="285" height="76" fill="#09131f"/>
+<rect x="12.5" y="8.5" width="284" height="75" rx="13.5" fill="#0e1c2d" stroke="#1c3048"/>
+<svg x="30" y="26" width="14" height="14" viewBox="0 0 256 256"><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z" fill="#6cb4ee"/></svg>
+<text x="50" y="35" font-size="11" letter-spacing="1" fill="#6cb4ee">PROJECT</text>
+<text class="s" x="30" y="61" font-size="14" font-weight="600" fill="#e8eef5">Deep Learning classification of …</text>
+</g>
+</svg>

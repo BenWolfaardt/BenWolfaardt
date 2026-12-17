@@ -10,9 +10,8 @@ from profile_gen.core.models.profile_stats import ProfileStats
 
 
 @dataclass(frozen=True, slots=True)
-class WeekColumn:
-    week_start: date
-    """The Sunday opening the week."""
+class DayColumn:
+    day: date
     total: int
     is_current: bool
 
@@ -27,7 +26,7 @@ class Streaks:
 class ChainView:
     blocks: tuple[Block, ...]
     """The visible window, oldest first. The last block is the head."""
-    weeks: tuple[WeekColumn, ...]
+    strip: tuple[DayColumn, ...]
     streaks: Streaks
     total_txs: int
     """Every contribution since the first one."""

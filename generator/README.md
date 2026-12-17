@@ -40,4 +40,10 @@ uv run lint-imports
 
 ## Link tiles
 
-An `<img>` SVG cannot hold links, so the website and email buttons are their own SVGs (`link-site.svg`, `link-mail.svg`), each wrapped in an `<a>` in the README. The three tiles share one line, so their widths in the README are percentages of the 880px column: the next card is 432px (`49%`) and each tile 224px (`25.4%`). Change a tile width in `panels.py` and the README percentages together.
+An `<img>` SVG cannot hold links, so the email, LinkedIn and website buttons are their own SVGs (`link-mail.svg`, `link-linkedin.svg`, `link-site.svg`), each wrapped in an `<a>` in the README. The four images share one line, so their widths in the README are percentages of the 880px column: the ask card is 268px (`30.4%`) and each tile 204px (`23.1%`). Change a tile width in `panels.py` and the README percentages together; a test compares the committed README row with the drawn widths.
+
+The website link carries `?utm_source=github-readme` and the email link is a prefilled mailto (subject `Found you on GitHub`), both set in `configs/profile.yaml` and repeated in the README, which cannot read the config.
+
+## Recent content
+
+The last row is three tiles (`recent-1.svg` to `recent-3.svg`) for the newest projects, blog posts and talks on benwolfaardt.com. `SitemapPostsAdapter` reads `sitemap.xml` for the pages and their `lastmod`, and `llms.txt` for the titles. `lastmod` is the edit date, because the site publishes no separate publish date. Each tile links to its page with `?utm_source=github-readme`. The links live in the README between `<!-- recent:start -->` and `<!-- recent:end -->`, which `generate` rewrites, so the workflow commits `README.md` as well as `assets/`. If the site cannot be read, the previous tiles and block stay.

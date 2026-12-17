@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="64" viewBox="0 0 204 64" role="img" aria-labelledby="t d">
+<title id="t">in/BenWolfaardt</title>
+<desc id="d">Link: in/BenWolfaardt</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<defs><clipPath id="panel"><rect x="12" y="0" width="192" height="64" rx="14"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="12" y="0" width="192" height="64" fill="#09131f"/>
+<rect x="12.5" y="0.5" width="191" height="63" rx="13.5" fill="#0e1c2d" stroke="#6cb4ee" stroke-opacity=".6"/>
+<svg x="42.0" y="24.0" width="16" height="16" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" fill="#6cb4ee"/></svg>
+<text x="66.0" y="36.0" font-size="12" fill="#e8eef5">in/BenWolfaardt</text>
+</g>
+</svg>

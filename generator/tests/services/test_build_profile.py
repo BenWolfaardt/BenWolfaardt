@@ -8,7 +8,7 @@ from profile_gen.core.exceptions import ContributionsUnavailable
 from profile_gen.core.models.profile_stats import ProfileStats
 from profile_gen.services.build_profile import BuildProfileRequest, BuildProfileService
 from tests.core.builders import make_commit
-from tests.fakes import FakeClock, FakeContributions, FakeRecentCommits, FakeStats
+from tests.fakes import FakeClock, FakeContributions, FakeRecentCommits, FakeSitePosts, FakeStats
 
 
 TODAY = date(2026, 12, 16)
@@ -19,12 +19,16 @@ STATS = ProfileStats(contributions=4292, public_repos=35)
 
 
 def _service(
-    contributions: FakeContributions, commits: FakeRecentCommits, stats: FakeStats | None = None
+    contributions: FakeContributions,
+    commits: FakeRecentCommits,
+    stats: FakeStats | None = None,
+    site: FakeSitePosts | None = None,
 ) -> BuildProfileService:
     return BuildProfileService(
         contributions=contributions,
         commits=commits,
         stats=stats or FakeStats(STATS),
+        site=site or FakeSitePosts(),
         clock=FakeClock(TODAY + timedelta(days=1)),
     )
 
@@ -52,7 +56,7 @@ def test_view_carries_the_chain_strip_streaks_and_totals() -> None:
     view = result.view
     assert len(view.blocks) == 8
     assert view.blocks[-1].day == TODAY
-    assert len(view.weeks) == 53
+    assert len(view.strip) == 60
     assert view.chain_days == 61
     assert view.total_txs == sum(1 + i % 3 for i in range(61))
     assert view.streaks.current == 61

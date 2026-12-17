@@ -12,6 +12,7 @@ from profile_gen.core.exceptions import RenderError
 from profile_gen.core.interactors.check_assets import find_svg_problems
 from profile_gen.core.models.chain_view import ChainView
 from profile_gen.core.models.profile_content import ProfileContent
+from profile_gen.core.models.site_post import SitePost
 from profile_gen.core.models.theme import Theme
 
 
@@ -32,8 +33,13 @@ class SvgRenderer:
             keep_trailing_newline=True,
         )
 
-    def render_all(self, view: ChainView, content: ProfileContent) -> dict[str, str]:
-        """File name to SVG text. Raises `RenderError` if a panel fails its own budget or content rules."""
+    def render_all(
+        self, view: ChainView, content: ProfileContent, posts: tuple[SitePost, ...] = ()
+    ) -> dict[str, str]:
+        """File name to SVG text. Raises `RenderError` if a panel fails its own budget or content rules.
+
+        With no `posts` the recent-content tiles are left out, so the writer keeps the previous ones.
+        """
         theme = self._theme
         built = [
             panels.header_panel(content, theme),
@@ -41,6 +47,7 @@ class SvgRenderer:
             panels.stack_panel(view, content, theme),
             panels.career_panel(content, theme),
             *panels.next_panels(content, theme),
+            *panels.recent_panels(posts, theme),
         ]
         return {f"{p.name}.svg": self._render(p) for p in built}
 
@@ -50,6 +57,7 @@ class SvgRenderer:
                 height=panel.height,
                 width=panel.width,
                 inset=panel.inset,
+                gap_top=panel.gap_top,
                 title=panel.title,
                 desc=panel.desc,
                 **panel.context,

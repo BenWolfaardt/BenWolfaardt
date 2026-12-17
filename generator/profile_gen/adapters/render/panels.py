@@ -13,6 +13,7 @@ from profile_gen.core.exceptions import RenderError
 from profile_gen.core.models.block import Block
 from profile_gen.core.models.chain_view import ChainView
 from profile_gen.core.models.profile_content import ProfileContent
+from profile_gen.core.models.site_post import SitePost
 from profile_gen.core.models.theme import Theme
 
 
@@ -21,7 +22,7 @@ PAD = 24
 CHAR_W = 7.2
 """Advance of one 12px monospace character. Layouts leave slack because the real font varies."""
 
-HEIGHTS = {"header": 88, "chain": 284, "stack": 142, "career": 132, "next": 64}
+HEIGHTS = {"header": 88, "chain": 284, "stack": 142, "career": 132, "next": 64, "recent": 84}
 
 BLOCK_W = 93
 BLOCK_H = 156
@@ -33,8 +34,12 @@ CELL = 9
 CELL_STEP = 12
 CELL_COLS = 6
 MAX_CELLS = 24
-LINK_W = 224
+LINK_W = 204
 LINK_INSET = 12
+RECENT_BODY_W = (285, 285, 285)
+"""Drawn width of each recent-content tile. The second and third sit `LINK_INSET` right of their slot."""
+RECENT_TOP = 8
+_RECENT_TITLE_MAX = 33
 _MAX_KEY = 8
 _MAX_LABEL = 56
 
@@ -52,6 +57,8 @@ class Panel:
     width: int = WIDTH
     inset: int = 0
     """Transparent pixels on the left, so a tile in a row of images keeps a gap from its neighbour."""
+    gap_top: int = 0
+    """Transparent pixels above, so a row of tiles keeps a gap from the row above."""
 
 
 def header_panel(content: ProfileContent, theme: Theme) -> Panel:
@@ -177,31 +184,31 @@ def _junk_hash(block: Block, k: int) -> str:
 
 
 def _strip(view: ChainView) -> dict[str, Any]:
-    weeks = view.weeks
-    top_total = max((w.total for w in weeks), default=0)
+    columns = view.strip
+    top_total = max((c.total for c in columns), default=0)
     span = WIDTH - 2 * PAD
-    pitch = span / len(weeks)
+    pitch = span / len(columns)
     bottom = HEIGHTS["chain"] - 38
     bars = []
-    for i, week in enumerate(weeks):
-        height = 2 if top_total == 0 else max(2, round(24 * week.total / top_total))
+    for i, column in enumerate(columns):
+        height = 2 if top_total == 0 else max(2, round(24 * column.total / top_total))
         bars.append(
             {
                 "x": round(PAD + i * pitch, 1),
                 "y": bottom - height,
                 "w": round(pitch - 2, 1),
                 "h": height,
-                "current": week.is_current,
+                "current": column.is_current,
             }
         )
-    new_bar = {"x": round(PAD + len(weeks) * pitch, 1), "y": bottom - 2, "w": round(pitch - 2, 1), "h": 2}
+    new_bar = {"x": round(PAD + len(columns) * pitch, 1), "y": bottom - 2, "w": round(pitch - 2, 1), "h": 2}
     return {
         "bars": bars,
         "new_bar": new_bar,
         "bottom": bottom,
         "pitch": round(pitch, 2),
         "clip_x": PAD,
-        "clip_w": round(len(weeks) * pitch),
+        "clip_w": round(len(columns) * pitch),
         "clip_y": bottom - 26,
         "clip_h": 28,
     }
@@ -339,9 +346,12 @@ def next_panels(content: ProfileContent, theme: Theme) -> list[Panel]:
     """The ask card, then one tile per link. Each tile is its own image so the README can link it."""
     nxt = content.next_block
     card_w = WIDTH - LINK_W * len(nxt.links)
+    first, second = _two_lines(nxt.ask)
     card_context: dict[str, Any] = {
         "t": theme,
         "ask": nxt.ask,
+        "first": first,
+        "second": second,
         "css": keyframes.nudge_css(),
         "left": PAD,
         "mid": HEIGHTS["next"] / 2,
@@ -375,3 +385,48 @@ def next_panels(content: ProfileContent, theme: Theme) -> list[Panel]:
             )
         )
     return panels
+
+
+def _two_lines(text: str) -> tuple[str, str]:
+    """Split at the space nearest the middle, so a long ask fits a narrow card."""
+    words = text.split()
+    best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+    return " ".join(words[:best]), " ".join(words[best:])
+
+
+def recent_panels(posts: tuple[SitePost, ...], theme: Theme) -> list[Panel]:
+    """One tile per post, each its own image so the README can link it."""
+    colors = {"project": theme.primary, "blog": theme.ring, "talk": theme.purple}
+    icon_names = {"project": "folder-simple", "blog": "article", "talk": "microphone-stage"}
+    built = []
+    for i, post in enumerate(posts):
+        inset = 0 if i == 0 else LINK_INSET
+        body = RECENT_BODY_W[i]
+        color = colors[post.kind]
+        title = _clip(post.title, _RECENT_TITLE_MAX)
+        context = {
+            "t": theme,
+            "tone": color,
+            "kind": post.kind,
+            "heading": title,
+            "body": body,
+            "left": inset + 18,
+            "kind_y": 35,
+            "title_y": 61,
+            "icon": _icon(f"recent-{i + 1}", icon_names[post.kind], inset + 18, 26, 14, color),
+            "kind_x": inset + 38,
+        }
+        built.append(
+            Panel(
+                f"recent-{i + 1}",
+                "recent.svg.j2",
+                HEIGHTS["recent"],
+                post.title,
+                f"Latest {post.kind}: {post.title}",
+                context,
+                width=inset + body,
+                inset=inset,
+                gap_top=RECENT_TOP,
+            )
+        )
+    return built

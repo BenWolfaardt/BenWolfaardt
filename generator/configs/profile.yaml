@@ -1,0 +1,47 @@
+# The words on the profile. Edit here, then run the generator; no code changes needed.
+login: BenWolfaardt
+# Account creation. The contribution history is read from here, and the chain starts at the first active day.
+since: 2018-01-12
+
+identity:
+  validator: Ben Wolfaardt
+  role: Blockchain Lead @ Aeredium
+  focus: protocol
+  origin: ZA
+  home: IT
+  in_crypto_since: 2017
+
+stack:
+  rows:
+    - { key: stack, value: "Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance" }
+    - { key: infra, value: "AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare" }
+  languages: [Go, Python, Rust, TypeScript, Solidity]
+
+career:
+  - { company: Commercio, role: Blockchain Developer, years: "2021-22", icon: terminal }
+  - { company: Bitpanda, role: Blockchain Engineer, years: "2022-23", icon: cube }
+  - { company: Kima, role: Engineering Lead, years: "2024-26", icon: network }
+  - { company: Aeredium, role: Blockchain Lead, years: "2026-now", icon: shield-check }
+
+# The dashed node at the end of the career line.
+career_next: { title: "Staff · Head of", icon: trend-up }
+
+next_block:
+  ask: Ask me whatever you're curious about.
+  links:
+    - { name: mail, label: dm@benwolfaardt.com, url: "mailto:dm@benwolfaardt.com?subject=Found%20you%20on%20GitHub&body=Dags%C3%AA%20Ben,%0A%0A%0A", icon: envelope-simple, tone: accent }
+    - { name: linkedin, label: in/BenWolfaardt, url: "https://linkedin.com/in/BenWolfaardt", icon: linkedin-logo, tone: primary }
+    - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com/?utm_source=github-readme", icon: globe, tone: primary }
+
+# The sitemap only knows when a page was last edited, so touching an old page would bring it back to the
+# top of the recent row. These are the dates the pages first went up (talks: the day the talk page went up, not the event). Pages not listed
+# here use their sitemap date, which for a new page is its first publish.
+site_published:
+  interactive-zkp: 2026-07-15
+  eeg-deep-learning: 2026-07-15
+  wallet-passphrase-recovery: 2026-10-06
+  node-extraction-rig: 2026-10-06
+  avalanche-c-chain-fees: 2026-11-13
+  tinkering-as-a-superpower: 2026-03-08
+  how-north-korea-tried-to-hack-me: 2026-12-11
+  web3-development-panel: 2026-12-11

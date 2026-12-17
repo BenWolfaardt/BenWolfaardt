@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="64" viewBox="0 0 268 64" role="img" aria-labelledby="t d">
+<title id="t">Ask me</title>
+<desc id="d">Ask me whatever you&#39;re curious about.</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
+.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<defs><clipPath id="panel"><rect x="0" y="0" width="268" height="64" rx="14"/></clipPath></defs>
+<g clip-path="url(#panel)">
+<rect x="0" y="0" width="268" height="64" fill="#09131f"/>
+<text class="s" x="24" y="29.0" font-size="16" font-weight="600" fill="#e8eef5">Ask me whatever</text>
+<text class="s" x="24" y="49.0" font-size="16" font-weight="600" fill="#e8eef5">you&#39;re curious about.</text>
+<text class="nudge" x="244" y="39.0" font-size="20" font-weight="700" text-anchor="end" fill="#ed6aff">→</text>
+</g>
+</svg>

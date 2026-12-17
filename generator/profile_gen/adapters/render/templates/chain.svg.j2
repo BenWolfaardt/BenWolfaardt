@@ -1,0 +1,53 @@
+{% extends "base.svg.j2" %}
+{% block css %}{{ css|safe }}{% endblock %}
+{% macro cells(b, animated) %}
+{% for c in b.cells %}<rect{% if animated %} class="cell a cell{{ c.i }}"{% endif %} x="{{ c.x }}" y="{{ c.y }}" width="9" height="9" rx="2.5" fill="{{ t.cell }}"/>{% endfor %}
+{% endmacro %}
+{% macro label(b) %}
+<text x="{{ b.tx }}" y="{{ b.y + 22 }}" font-size="10" fill="{{ t.muted }}">#{{ b.height }}</text>
+<text class="s" x="{{ b.tx }}" y="{{ b.y + 36 }}" font-size="9.5" fill="{{ t.muted }}" fill-opacity=".7">{{ b.date }}</text>
+<text class="s" x="{{ b.tx }}" y="{{ b.y + 82 }}" font-size="11" fill="{{ t.text }}">{{ b.count }} <tspan fill="{{ t.muted }}">tx</tspan></text>
+{% if b.empty %}<text class="s" x="{{ b.tx }}" y="{{ b.y + 106 }}" font-size="11" fill="{{ t.muted }}" fill-opacity=".6">empty</text>{% endif %}
+{% endmacro %}
+{% block body %}
+<defs><clipPath id="stripclip"><rect x="{{ strip.clip_x }}" y="{{ strip.clip_y }}" width="{{ strip.clip_w }}" height="{{ strip.clip_h }}"/></clipPath><clipPath id="clip"><rect x="0" y="{{ block_y - 6 }}" width="{{ row_clip_w }}" height="{{ block_h + 12 }}"/></clipPath></defs>
+<text class="s" x="{{ left }}" y="34" font-size="11" letter-spacing="2" fill="{{ t.muted }}">BLOCK EXPLORER</text>
+<g class="a row-wrap">
+<text class="a hlold" x="{{ right }}" y="34" font-size="11" text-anchor="end" fill="{{ t.accent }}">{{ previous_head_label }}</text>
+<text class="a hlnew" x="{{ right }}" y="34" font-size="11" text-anchor="end" fill="{{ t.accent }}">{{ head_label }}</text>
+</g>
+<g clip-path="url(#clip)"><g class="a row-wrap"><g class="a row">
+{% for b in sealed %}
+{% if b.slot > 0 %}<line{% if b.slot == 1 %} class="a oldest"{% endif %} x1="{{ b.link_x1 }}" y1="{{ link_y }}" x2="{{ b.link_x2 }}" y2="{{ link_y }}" stroke="{{ t.cell }}" stroke-width="1.5" stroke-opacity=".55"/>{% endif %}
+<g{% if b.slot == 0 %} class="a oldest"{% endif %}>
+<rect x="{{ b.x }}" y="{{ b.y }}" width="{{ block_w }}" height="{{ block_h }}" rx="10" fill="{{ t.card }}"/>
+{{ label(b) }}
+<text x="{{ b.tx }}" y="{{ b.y + 62 }}" font-size="19" font-weight="700" fill="{{ t.border if b.empty else t.primary }}">{{ b.hash }}</text>
+{{ cells(b, false) }}
+</g>
+{% endfor %}
+<g>
+<line x1="{{ head.link_x1 }}" y1="{{ link_y }}" x2="{{ head.link_x2 }}" y2="{{ link_y }}" stroke="{{ t.cell }}" stroke-width="1.5" stroke-opacity=".55"/>
+<rect x="{{ head.x }}" y="{{ head.y }}" width="{{ block_w }}" height="{{ block_h }}" rx="10" fill="{{ t.card }}"/>
+<rect class="a pend" x="{{ head.x }}" y="{{ head.y }}" width="{{ block_w }}" height="{{ block_h }}" rx="10" fill="none" stroke="{{ t.muted }}" stroke-dasharray="4 3"/>
+{{ label(head) }}
+<text class="a pre" x="{{ head.tx }}" y="{{ head.y + 62 }}" font-size="19" font-weight="700" fill="{{ t.accent }}">····</text>
+{% for h in head.ticks %}<text class="a tick tick{{ loop.index0 }}" x="{{ head.tx }}" y="{{ head.y + 62 }}" font-size="19" font-weight="700" fill="{{ t.accent }}">{{ h }}</text>{% endfor %}
+<text class="a real" x="{{ head.tx }}" y="{{ head.y + 62 }}" font-size="19" font-weight="700" fill="{{ t.border if head.empty else t.primary }}">{{ head.hash }}</text>
+{{ cells(head, true) }}
+</g>
+<g class="a pending">
+<line x1="{{ pending.x - gap }}" y1="{{ link_y }}" x2="{{ pending.x }}" y2="{{ link_y }}" stroke="{{ t.muted }}" stroke-width="1.5" stroke-opacity=".5" stroke-dasharray="3 3"/>
+<rect x="{{ pending.x }}" y="{{ pending.y }}" width="{{ pending.w }}" height="{{ pending.h }}" rx="10" fill="none" stroke="{{ t.muted }}" stroke-opacity=".7" stroke-dasharray="4 3"/>
+<text x="{{ pending.x + 11 }}" y="{{ pending.y + 22 }}" font-size="10" fill="{{ t.muted }}">#{{ pending.height }}</text>
+<text class="s" x="{{ pending.x + 11 }}" y="{{ pending.y + 82 }}" font-size="11" fill="{{ t.muted }}">pending</text>
+<rect class="cursor" x="{{ pending.x + 11 }}" y="{{ pending.y + 42 }}" width="10" height="18" rx="2" fill="{{ t.accent }}"/>
+</g>
+</g></g></g>
+<g class="a row-wrap"><g clip-path="url(#stripclip)"><g class="a strip">
+{% for s in strip.bars %}<rect class="{% if s.current %}a barnow bar{% else %}bar{% endif %}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" rx="1.5" fill="{{ t.accent if s.current else t.cell }}" fill-opacity="{{ 1 if s.current else 0.55 }}"/>{% endfor %}
+<rect class="a barnew" x="{{ strip.new_bar.x }}" y="{{ strip.new_bar.y }}" width="{{ strip.new_bar.w }}" height="{{ strip.new_bar.h }}" rx="1.5" fill="{{ t.accent }}"/>
+</g></g></g>
+<text class="s" x="{{ left }}" y="{{ footer_y }}" font-size="12" fill="{{ t.text }}">{% for value, word in footer_parts %}{{ value }}{% if word %} <tspan fill="{{ t.muted }}">{{ word }}</tspan>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</text>
+{% if latest %}<text class="s" x="{{ right }}" y="{{ footer_y }}" font-size="11" text-anchor="end" fill="{{ t.muted }}">{{ latest }}</text>{% endif %}
+{% endblock %}

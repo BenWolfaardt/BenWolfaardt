@@ -1,0 +1,45 @@
+name: profile
+
+# Regenerates assets/*.svg and the recent-content block of the README from the GitHub contribution calendar
+# and the website. Never runs on push, so the
+# commit it makes cannot retrigger it.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Generate panels
+        working-directory: generator
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          uv sync --frozen
+          uv run python -m profile_gen generate
+      - name: Validate
+        working-directory: generator
+        run: uv run python -m profile_gen check
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets README.md && [ -z "$(git ls-files --others --exclude-standard assets)" ]; then
+            echo "assets unchanged"
+            exit 0
+          fi
+          export GIT_AUTHOR_NAME=github-actions[bot] GIT_COMMITTER_NAME=github-actions[bot]
+          export GIT_AUTHOR_EMAIL=41898282+github-actions[bot]@users.noreply.github.com
+          export GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
+          git add assets README.md
+          git commit -m "Update profile panels"
+          git push

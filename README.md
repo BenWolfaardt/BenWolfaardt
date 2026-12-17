@@ -1,20 +1,15 @@
-[![website](https://img.shields.io/badge/benwolfaardt.com-black?style=flat&logo=safari&logoColor=white)](https://benwolfaardt.com)
-[![email](https://img.shields.io/badge/dm@benwolfaardt.com-white?style=flat&logo=gmail)](mailto:dm@benwolfaardt.com)
+<a href="https://benwolfaardt.com"><img src="assets/header.svg" alt="Ben Wolfaardt, Blockchain Lead at Aeredium, protocol focus. From South Africa, now in Italy. In crypto since 2017." width="100%"></a>
 
-### Hi, I'm Ben <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="30px">
+<img src="assets/chain.svg" alt="Block explorer of my recent GitHub activity. Each block is one day and each transaction is one contribution. Seven sealed blocks and the current head, a year of daily activity, and my current and longest contribution streak." width="100%">
 
-> 🟢 **Block validated** — `benwolfaardt`
+<img src="assets/stack.svg" alt="Stack: Go, Python, EVMs, Bitcoin, Solana, Solidity, TEEs, quantum-resistance. Infra: AWS, GCP, Azure, Terraform, Helm, Pulumi, Proxmox, Cloudflare. Languages: Go, Python, Rust, TypeScript, Solidity." width="100%">
 
-| Field | Value |
-|---|---|
-| 👤 Validator | Ben Wolfaardt |
-| 💼 Role | Blockchain Lead @ [Aeredium](https://aeredium.io) - protocol focus |
-| ⛓️ Prev blocks | Engineering Lead @ [Kima](https://www.kima.network/); Blockchain Engineer @ [Bitpanda](https://www.bitpanda.com/en); Blockchain Developer @ [Commercio](https://commercio.network/index.html) |
-| 🧱 Stack | `Go` · `Python` · `EVMs` · `Bitcoin` · `Solana` · `Solidity` · `TEEs` · `quantum-resistance` |
-| ☁️ Infra | `AWS` · `GCP` · `Azure` · `Terraform` · `Helm` · `Pulumi` · `Proxmox` · `Cloudflare` |
-| 🌍 Origin → Home | 🇿🇦 → 🇮🇹 |
-| 🪙 In crypto since | ETH mining 2017 ⛏️ |
-| 🎤 Mempool | speaking at & attending blockchain conferences |
-| 🔮 Next block | agents x blockchain |
+<img src="assets/career.svg" alt="Career as a chain: Blockchain Developer at Commercio, Blockchain Engineer at Bitpanda, Engineering Lead at Kima, Blockchain Lead at Aeredium, heading toward a Staff or Head of role." width="100%">
 
-💬 Ask me whatever you're curious about.
+<img src="assets/next.svg" alt="Ask me whatever you're curious about." width="30.4%"><a href="mailto:dm@benwolfaardt.com?subject=Found%20you%20on%20GitHub&amp;body=Dags%C3%AA%20Ben,%0A%0A%0A"><img src="assets/link-mail.svg" alt="Email me at dm@benwolfaardt.com" width="23.1%"></a><a href="https://linkedin.com/in/BenWolfaardt"><img src="assets/link-linkedin.svg" alt="My LinkedIn, in/BenWolfaardt" width="23.1%"></a><a href="https://benwolfaardt.com/?utm_source=github-readme"><img src="assets/link-site.svg" alt="My website, benwolfaardt.com" width="23.1%"></a>
+
+<!-- recent:start -->
+<a href="https://benwolfaardt.com/?utm_source=github-readme"><img src="assets/recent-head.svg" alt="Latest from my website" width="100%"></a>
+
+<a href="https://benwolfaardt.com/talk/how-north-korea-tried-to-hack-me?utm_source=github-readme"><img src="assets/recent-1.svg" alt="Latest talk: How North Korea Tried to Hack Me" width="32.3%"></a><a href="https://benwolfaardt.com/talk/web3-development-panel?utm_source=github-readme"><img src="assets/recent-2.svg" alt="Latest talk: Web3 Development Panel" width="33.7%"></a><a href="https://benwolfaardt.com/blog/avalanche-c-chain-fees?utm_source=github-readme"><img src="assets/recent-3.svg" alt="Latest blog: What your wallet gets wrong about Avalanche fees" width="33.7%"></a>
+<!-- recent:end -->

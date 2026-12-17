@@ -1,0 +1,7 @@
+{% extends "base.svg.j2" %}
+{% block css %}{{ css|safe }}{% endblock %}
+{% block body %}
+<text class="s" x="{{ left }}" y="{{ mid - 3 }}" font-size="16" font-weight="600" fill="{{ t.text }}">{{ first }}</text>
+<text class="s" x="{{ left }}" y="{{ mid + 17 }}" font-size="16" font-weight="600" fill="{{ t.text }}">{{ second }}</text>
+<text class="nudge" x="{{ arrow_x }}" y="{{ mid + 7 }}" font-size="20" font-weight="700" text-anchor="end" fill="{{ t.accent }}">→</text>
+{% endblock %}

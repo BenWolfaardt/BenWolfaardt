@@ -1,0 +1,7 @@
+{% extends "base.svg.j2" %}
+{% block body %}
+<rect x="{{ inset + 0.5 }}" y="{{ gap_top + 0.5 }}" width="{{ body - 1 }}" height="{{ height - gap_top - 1 }}" rx="13.5" fill="{{ t.card }}" stroke="{{ t.border }}"/>
+<svg x="{{ icon.x }}" y="{{ icon.y }}" width="{{ icon.size }}" height="{{ icon.size }}" viewBox="0 0 256 256"><path d="{{ icon.d }}" fill="{{ icon.color }}"/></svg>
+<text x="{{ kind_x }}" y="{{ kind_y }}" font-size="11" letter-spacing="1" fill="{{ tone }}">{{ kind|upper }}</text>
+<text class="s" x="{{ left }}" y="{{ title_y }}" font-size="14" font-weight="600" fill="{{ t.text }}">{{ heading }}</text>
+{% endblock %}

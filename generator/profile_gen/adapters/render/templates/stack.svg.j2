@@ -1,0 +1,17 @@
+{% extends "base.svg.j2" %}
+{% block body %}
+<text x="{{ left }}" y="28" font-size="12" fill="{{ t.accent }}">$ <tspan fill="{{ t.muted }}">stack --telemetry</tspan></text>
+{% for r in rows %}
+<text x="{{ left }}" y="{{ r.y }}" font-size="12" fill="{{ t.muted }}">{{ r.key }}</text>
+<line x1="{{ r.lead_x1 }}" y1="{{ r.y - 3 }}" x2="{{ r.lead_x2 }}" y2="{{ r.y - 3 }}" stroke="{{ t.border }}" stroke-dasharray="1 4"/>
+<text x="126" y="{{ r.y }}" font-size="12" fill="{{ t.text }}">{{ r.value }}</text>
+{% endfor %}
+{% for s in stats %}
+<text x="{{ s.x }}" y="102" font-size="12" fill="{{ t.muted }}">{{ s.label }}</text>
+<text x="{{ s.vx }}" y="102" font-size="12" fill="{{ t.accent if s.hot else t.ring }}">{{ s.value }}</text>
+{% endfor %}
+{% for l in bar %}
+<rect x="{{ l.x }}" y="116" width="{{ l.w }}" height="5" rx="2.5" fill="{{ l.color }}"/>
+<text x="{{ l.x }}" y="136" font-size="11" fill="{{ l.color }}">{{ l.name }}</text>
+{% endfor %}
+{% endblock %}

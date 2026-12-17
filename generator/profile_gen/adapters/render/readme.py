@@ -6,7 +6,7 @@ import math
 
 from html import escape
 
-from profile_gen.adapters.render.panels import BANNER_W, LINK_INSET, RECENT_BODY_W, WIDTH
+from profile_gen.adapters.render.panels import LINK_INSET, RECENT_BODY_W, WIDTH
 from profile_gen.core.exceptions import RenderError
 from profile_gen.core.models.site_post import SitePost
 
@@ -30,7 +30,7 @@ def recent_block(posts: tuple[SitePost, ...]) -> str:
         )
     banner = (
         f'<a href="{SITE_URL}/?{UTM}"><img src="assets/recent-head.svg" alt="Latest from my website" '
-        f'width="{math.floor(BANNER_W / WIDTH * 1000) / 10}%"></a>'
+        f'width="100%"></a>'
     )
     return f"{banner}\n\n{''.join(tiles)}"
 

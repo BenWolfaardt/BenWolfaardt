@@ -39,9 +39,9 @@ LINK_INSET = 12
 RECENT_BODY_W = (285, 285, 285)
 """Drawn width of each recent-content tile. The second and third sit `LINK_INSET` right of their slot."""
 RECENT_TOP = 8
-BANNER_W = 200
-BANNER_H = 44
-BANNER_LABEL = "latest from the site"
+BANNER_H = 40
+BANNER_LABEL = "latest from benwolfaardt.com"
+BANNER_CTA = "projects · blogs · talks  →"
 _RECENT_TITLE_MAX = 33
 _MAX_KEY = 8
 _MAX_LABEL = 56
@@ -438,24 +438,22 @@ def recent_panels(posts: tuple[SitePost, ...], theme: Theme) -> list[Panel]:
 
 
 def _banner(theme: Theme) -> Panel:
-    """The same pill as a link tile, so the row reads as a section of the website."""
-    content_w = 16 + 8 + len(BANNER_LABEL) * CHAR_W
-    start = (BANNER_W - content_w) / 2
+    """A full-width bar over the tiles, so the row reads as a section of the website and not a stray row."""
     context = {
         "t": theme,
-        "tone": theme.primary,
         "label": BANNER_LABEL,
-        "text_x": round(start + 24, 1),
-        "icon": _icon("recent-head", "arrow-up-right", start, BANNER_H / 2 - 8, 16, theme.primary),
-        "body": BANNER_W,
+        "cta": BANNER_CTA,
+        "icon": _icon("recent-head", "globe", PAD, BANNER_H / 2 - 8, 16, theme.primary),
+        "text_x": PAD + 28,
+        "right": WIDTH - PAD,
         "mid": BANNER_H / 2,
     }
     return Panel(
         "recent-head",
-        "link.svg.j2",
+        "banner.svg.j2",
         BANNER_H,
         BANNER_LABEL,
-        "Latest from my website",
+        "Latest from my website: projects, blogs and talks",
         context,
-        width=BANNER_W,
+        width=WIDTH,
     )

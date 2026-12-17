@@ -385,5 +385,6 @@ class TestCellCount:
 
 
 def test_the_recent_banner_names_the_row(svgs: dict[str, str]) -> None:
-    assert ">latest from the site<" in svgs["recent-head.svg"]
-    assert ET.fromstring(svgs["recent-head.svg"]).get("height") == "44"
+    assert ">LATEST FROM BENWOLFAARDT.COM<" in svgs["recent-head.svg"]
+    assert ET.fromstring(svgs["recent-head.svg"]).get("height") == "40"
+    assert ET.fromstring(svgs["recent-head.svg"]).get("width") == "880"

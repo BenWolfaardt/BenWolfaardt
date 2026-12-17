@@ -34,7 +34,7 @@ next_block:
     - { name: site, label: benwolfaardt.com, url: "https://benwolfaardt.com/?utm_source=github-readme", icon: globe, tone: primary }
 
 # The sitemap only knows when a page was last edited, so touching an old page would bring it back to the
-# top of the recent row. These are the dates the pages first went up (talks: the event). Pages not listed
+# top of the recent row. These are the dates the pages first went up (talks: the day the talk page went up, not the event). Pages not listed
 # here use their sitemap date, which for a new page is its first publish.
 site_published:
   interactive-zkp: 2026-07-15
@@ -43,5 +43,5 @@ site_published:
   node-extraction-rig: 2026-10-06
   avalanche-c-chain-fees: 2026-11-13
   tinkering-as-a-superpower: 2026-03-08
-  how-north-korea-tried-to-hack-me: 2026-05-22
-  web3-development-panel: 2024-09-27
+  how-north-korea-tried-to-hack-me: 2026-12-11
+  web3-development-panel: 2026-12-11

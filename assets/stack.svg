@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="142" viewBox="0 0 880 142" role="img" aria-labelledby="t d">
 <title id="t">What I build with</title>
-<desc id="d">Stack: stack Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance; infra AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare. 35 public repositories and 4479 contributions in the last year. Languages: Go, Python, Rust, TypeScript, Solidity.</desc>
+<desc id="d">Stack: stack Go · Python · EVMs · Bitcoin · Solana · Solidity · TEEs · quantum-resistance; infra AWS · GCP · Azure · Terraform · Helm · Pulumi · Proxmox · Cloudflare. 35 public repositories and 4602 contributions in the last year. Languages: Go, Python, Rust, TypeScript, Solidity.</desc>
 <style>
 text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;white-space:pre}
 .s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
@@ -19,9 +19,9 @@ text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono
 <text x="24" y="102" font-size="12" fill="#74869a">repos</text>
 <text x="67" y="102" font-size="12" fill="#5cc8d8">35</text>
 <text x="110" y="102" font-size="12" fill="#74869a">contributions (1y)</text>
-<text x="246" y="102" font-size="12" fill="#5cc8d8">4479</text>
+<text x="246" y="102" font-size="12" fill="#5cc8d8">4602</text>
 <text x="303" y="102" font-size="12" fill="#74869a">streak</text>
-<text x="354" y="102" font-size="12" fill="#ed6aff">20</text>
+<text x="354" y="102" font-size="12" fill="#ed6aff">21</text>
 <text x="396" y="102" font-size="12" fill="#74869a">longest</text>
 <text x="454" y="102" font-size="12" fill="#5cc8d8">22</text>
 <rect x="24.0" y="116" width="156.8" height="5" rx="2.5" fill="#6cb4ee"/>
